@@ -2324,6 +2324,13 @@ body:has(#videoOsdPage) .skinHeader .MuiTypography-root.MuiTypography-body1 {
     margin: 4px;
 }
 
+/* TV layout: keep the section tabs on their own row below the header.
+   Pulled up into the header row (negative margin), the wider TV-sized pill
+   covers the page title on the left and the header buttons on the right. */
+.layout-tv .headerTabs.sectionTabs {
+    margin-top: 0 !important;
+}
+
 .layout-tv .sliderMarker {
     height: 24px !important;
 }
