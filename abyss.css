@@ -2357,6 +2357,32 @@ body:has(#videoOsdPage) .skinHeader .MuiTypography-root.MuiTypography-body1 {
     padding-top: calc(8.5em + env(safe-area-inset-top)) !important;
 }
 
+/* Mobile header: with large system fonts the page title was hard-clipped by
+   .headerLeft (e.g. "Collezioni" shown as "Cc"). Tighter side spacing gives it
+   room, and an ellipsis replaces the hard cut when it still does not fit.
+   display: block because text-overflow has no effect on a flex container. */
+.layout-mobile .headerLeft,
+.layout-mobile .headerRight {
+    padding: 0 4px;
+}
+
+.layout-mobile .headerLeft {
+    min-width: 0;
+}
+
+.layout-mobile .headerLeft .headerButton,
+.layout-mobile .headerRight .headerButton {
+    margin: 0 1px;
+}
+
+.layout-mobile .pageTitle {
+    display: block;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
 .layout-tv .sliderMarker {
     height: 24px !important;
 }
