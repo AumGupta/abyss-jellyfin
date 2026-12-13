@@ -663,7 +663,10 @@
 
 				try {
 					$('clickzone').setAttribute('aria-label', `View details for ${title}`);
-					$('clickzone').onclick = () => navigateTo(detailRoute);
+					$('clickzone').onclick = () => {
+						if (Date.now() - lastSwipeAt < 400) return;
+						navigateTo(detailRoute);
+					};
 				} catch (error) {
 					console.error('[Abyss Spotlight] clickzone section failed:', error);
 				}
@@ -758,11 +761,12 @@
 			let touchStartX = 0;
 			let touchStartY = 0;
 			let touchTargetIsInteractive = false;
+			let lastSwipeAt = 0;
 			document.addEventListener('touchstart', event => {
 				const touch = event.changedTouches[0];
 				touchStartX = touch.screenX;
 				touchStartY = touch.screenY;
-				touchTargetIsInteractive = Boolean(event.target.closest('button, a, input, select, textarea'));
+				touchTargetIsInteractive = Boolean(event.target.closest('button:not(#clickzone), a, input, select, textarea'));
 			}, { passive: true });
 			document.addEventListener('touchend', event => {
 				if (touchTargetIsInteractive || paused || items.length < 2) return;
@@ -770,6 +774,7 @@
 				const deltaX = touch.screenX - touchStartX;
 				const deltaY = touch.screenY - touchStartY;
 				if (Math.abs(deltaX) < 50 || Math.abs(deltaX) <= Math.abs(deltaY)) return;
+				lastSwipeAt = Date.now();
 				selectItem(currentIndex + (deltaX < 0 ? 1 : -1));
 			}, { passive: true });
 
