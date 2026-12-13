@@ -1064,6 +1064,13 @@ a[data-role="button"]:hover {
     border: 3px solid transparent;
 }
 
+/* Jellyfin's lazily loaded chunks redeclare `.emby-tab-button { padding: 1.5em }`
+   after this file, so the plain selector loses on library pages. */
+.emby-tabs-slider .emby-tab-button {
+    padding: 0.5em 1.5em;
+    border-radius: 50px;
+}
+
 .emby-tab-button-active {
     background: rgb(var(--abyss-accent)) !important;
     color: #121212 !important;
@@ -2519,7 +2526,8 @@ body:has(#videoOsdPage) .skinHeader .MuiTypography-root.MuiTypography-body1 {
         border-radius: 12px !important;
     }
 
-    .emby-tab-button {
+    .emby-tab-button,
+    .emby-tabs-slider .emby-tab-button {
         padding: 0.4em 1.2em;
     }
 
