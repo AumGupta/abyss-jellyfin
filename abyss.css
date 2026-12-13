@@ -2342,6 +2342,21 @@ body:has(#videoOsdPage) .skinHeader .MuiTypography-root.MuiTypography-body1 {
     padding-top: 9.5em !important;
 }
 
+/* Mobile layout: same issue as TV. Tabs get their own row under the header
+   icons and tabbed pages start below it. The safe-area inset is added because
+   the header grows by it on phones with a notch or status bar overlay. */
+.layout-mobile .headerTabs.sectionTabs {
+    margin-top: 0 !important;
+}
+
+.layout-mobile .headerTop {
+    padding: 1em 0 0 !important;
+}
+
+.layout-mobile .libraryPage.withTabs:not(.noSecondaryNavPage) {
+    padding-top: calc(8.5em + env(safe-area-inset-top)) !important;
+}
+
 .layout-tv .sliderMarker {
     height: 24px !important;
 }
