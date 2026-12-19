@@ -155,6 +155,7 @@ figcaption,
    animates, so the anchor switch itself is instant. */
 .text-btn,
 .bar-nav a,
+.bar-support,
 .link-list a {
   background: linear-gradient(currentColor, currentColor) 100% 100% / 0 1px no-repeat;
   transition: background-size 0.45s var(--ease);
@@ -162,6 +163,7 @@ figcaption,
 
 .text-btn:hover,
 .bar-nav a:hover,
+.bar-support:hover,
 .bar-nav a[aria-current],
 .link-list a:hover {
   background-position: 0 100%;
@@ -224,6 +226,14 @@ figcaption,
 .menu-toggle,
 .menu-panel {
   display: none;
+}
+
+.bar-support {
+  position: absolute;
+  top: 50%;
+  right: calc(var(--pad) + 7ch);
+  transform: translateY(-50%);
+  padding: 3px 0;
 }
 
 .bar-percent {
@@ -1059,6 +1069,35 @@ figcaption {
   100% { clip-path: inset(100% 0 0 0); transform: none; }
 }
 
+/* SUPPORT */
+.support-text {
+  margin-top: 10px;
+  max-width: 30rem;
+  font-size: 14px;
+  color: var(--dim);
+}
+
+.support-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.support-links a {
+  padding: 11px 16px;
+  border: 1px solid var(--faint);
+  font-size: 15px;
+  transition: background-color 0.3s var(--ease), color 0.3s var(--ease), border-color 0.3s var(--ease);
+}
+
+.support-links a:hover,
+.support-links a:focus-visible {
+  background: var(--fg);
+  border-color: var(--fg);
+  color: #000;
+}
+
 /* BOTTOM BAR: hidden on phones, shown in horizontal mode */
 .ruler,
 .bottom-shade {
@@ -1518,6 +1557,10 @@ html:not(.is-horizontal) .code-block pre {
 }
 
 @media (max-width: 1023px) {
+  .bar-support {
+    display: none;
+  }
+
   .bar-percent {
     position: static;
     transform: none;
@@ -1677,4 +1720,4 @@ html:not(.is-horizontal) .code-block pre {
   .scribble-underline path {
     stroke-dashoffset: 0;
   }
-}
+}a
