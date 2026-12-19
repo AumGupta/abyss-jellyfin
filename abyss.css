@@ -2307,11 +2307,16 @@ body:has(#videoOsdPage) .skinHeader .MuiTypography-root.MuiTypography-body1 {
 
 /* TV Layout */
 
+/* Focus ring uses outline, not border: a border resizes the card at the
+   moment the row starts its native scroll (webOS app), which cancels the
+   scroll and leaves the focused card off-screen. Outline does not affect
+   layout. Transition is disabled for the same reason (verified on webOS). */
 .card:focus .cardBox.visualCardBox,
 .card:focus .cardBox:not(.visualCardBox) .cardScalable {
     border-radius: 24px !important;
-    border: 0.3em solid rgb(var(--abyss-accent)) !important;
-    transition: all 0.5s !important;
+    border: 0 !important;
+    outline: 0.3em solid rgb(var(--abyss-accent)) !important;
+    transition: none !important;
 }
 
 .layout-tv .pageTitle,
