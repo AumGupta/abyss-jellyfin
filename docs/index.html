@@ -4,588 +4,589 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Abyss - Minimal Dark Theme for Jellyfin</title>
+    <title>Abyss | Dark Theme for Jellyfin (Custom CSS and One-Click Installer)</title>
     <meta name="description"
-        content="Abyss is a clean, minimal dark theme for Jellyfin. Frosted glass surfaces, Google Sans typography, smooth transitions, and fully customisable CSS variables." />
+        content="Abyss is a free, open source dark theme for Jellyfin. Frosted glass, Google Sans type and smooth motion across home, libraries, the player and login. Install with one line of Custom CSS or a one-click installer for Windows, macOS, Linux and Docker." />
     <meta name="keywords"
-        content="Jellyfin theme, Jellyfin CSS, dark theme, Abyss, Jellyfin custom CSS, media server theme" />
+        content="Jellyfin theme, Jellyfin dark theme, Jellyfin custom CSS, Jellyfin skin, Jellyfin 12 theme, Jellyfin CSS, media server theme, Abyss" />
     <meta name="author" content="AumGupta" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="application-name" content="Abyss for Jellyfin" />
     <link rel="canonical" href="https://aumgupta.github.io/abyss-jellyfin/" />
+    <link rel="sitemap" type="application/xml" href="sitemap.xml" />
+
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Abyss - Minimal Dark Theme for Jellyfin" />
-    <meta property="og:description"
-        content="A clean, minimal dark theme for Jellyfin. Frosted glass surfaces, refined typography, and smooth transitions." />
-    <meta property="og:url" content="https://aumgupta.github.io/abyss-jellyfin/" />
-    <meta property="og:image" content="https://aumgupta.github.io/abyss-jellyfin/assets/images/1.png" />
-    <meta property="og:image:width" content="1400" />
-    <meta property="og:image:height" content="875" />
+    <meta property="og:locale" content="en_US" />
     <meta property="og:site_name" content="Abyss for Jellyfin" />
+    <meta property="og:title" content="Abyss: the only Jellyfin theme you need" />
+    <meta property="og:description"
+        content="A free dark theme for Jellyfin with frosted glass, refined type and smooth motion. One line of CSS or a one-click installer." />
+    <meta property="og:url" content="https://aumgupta.github.io/abyss-jellyfin/" />
+    <meta property="og:image" content="https://aumgupta.github.io/abyss-jellyfin/assets/images/og-image.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="The Jellyfin home screen styled with the Abyss dark theme" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Abyss - Minimal Dark Theme for Jellyfin" />
+    <meta name="twitter:title" content="Abyss: the only Jellyfin theme you need" />
     <meta name="twitter:description"
-        content="A clean, minimal dark theme for Jellyfin. Frosted glass surfaces, refined typography, and smooth transitions." />
-    <meta name="twitter:image" content="https://aumgupta.github.io/abyss-jellyfin/assets/images/1.png" />
+        content="A free dark theme for Jellyfin with frosted glass, refined type and smooth motion. One line of CSS or a one-click installer." />
+    <meta name="twitter:image" content="https://aumgupta.github.io/abyss-jellyfin/assets/images/og-image.jpg" />
+    <meta name="twitter:image:alt" content="The Jellyfin home screen styled with the Abyss dark theme" />
     <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon/favicon-32x32.png" />
     <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon/favicon-16x16.png" />
     <link rel="icon" href="assets/favicon/android-chrome-192x192.png" sizes="192x192">
     <link rel="shortcut icon" href="assets/favicon/favicon.ico">
-    <link rel="apple-touch-icon" href="assets/favicon/apple-touch-icon.png">
     <link rel="apple-touch-icon" sizes="180x180" href="assets/favicon/apple-touch-icon.png" />
     <link rel="manifest" href="assets/favicon/site.webmanifest" />
-    <meta name="theme-color" content="#080808" />
-    <link rel="stylesheet" href="style.css" />
+    <meta name="theme-color" content="#000000" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-        href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600&family=Google+Sans+Code:wght@400;500&display=swap"
         rel="stylesheet" />
+    <link rel="preload" as="image" href="assets/images/1.webp" type="image/webp" fetchpriority="high" />
+    <link rel="stylesheet" href="style.css" />
+    <script>
+        // Pick the layout before first paint so the page does not jump.
+        if (matchMedia('(min-width: 1024px) and (min-height: 600px)').matches) {
+            document.documentElement.classList.add('is-horizontal');
+        }
+    </script>
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "WebSite",
-      "name": "Abyss",
-      "alternateName": "Abyss for Jellyfin",
-      "description": "A clean, minimal dark theme for Jellyfin with frosted glass surfaces, refined typography, and smooth transitions.",
-      "url": "https://aumgupta.github.io/abyss-jellyfin/",
-      "author": { "@type": "Person", "name": "AumGupta" },
-      "license": "https://github.com/AumGupta/abyss-jellyfin/blob/main/LICENSE",
-      "applicationCategory": "DesignApplication",
-      "operatingSystem": "Web"
+      "@graph": [
+        {
+          "@type": "SoftwareApplication",
+          "@id": "https://aumgupta.github.io/abyss-jellyfin/#software",
+          "name": "Abyss for Jellyfin",
+          "alternateName": "Abyss",
+          "description": "A free, open source dark theme for the Jellyfin web client, with a one-click installer for Windows, macOS, Linux and Docker.",
+          "url": "https://aumgupta.github.io/abyss-jellyfin/",
+          "applicationCategory": "MultimediaApplication",
+          "applicationSubCategory": "Theme",
+          "operatingSystem": "Windows, macOS, Linux",
+          "image": "https://aumgupta.github.io/abyss-jellyfin/assets/images/og-image.jpg",
+          "screenshot": "https://aumgupta.github.io/abyss-jellyfin/assets/images/1.webp",
+          "downloadUrl": "https://github.com/AumGupta/abyss-jellyfin/releases/latest",
+          "installUrl": "https://github.com/AumGupta/abyss-jellyfin/blob/main/SETUP.md",
+          "license": "https://github.com/AumGupta/abyss-jellyfin/blob/main/LICENSE",
+          "isAccessibleForFree": true,
+          "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+          "author": { "@type": "Person", "name": "AumGupta", "url": "https://github.com/AumGupta" },
+          "sameAs": ["https://github.com/AumGupta/abyss-jellyfin"],
+          "video": {
+            "@type": "VideoObject",
+            "name": "Abyss theme for Jellyfin, demo",
+            "description": "A walkthrough of the Abyss dark theme across the Jellyfin web client.",
+            "thumbnailUrl": "https://i.ytimg.com/vi/CAjI7qgvJzo/hqdefault.jpg",
+            "embedUrl": "https://www.youtube.com/embed/CAjI7qgvJzo",
+            "contentUrl": "https://www.youtube.com/watch?v=CAjI7qgvJzo"
+          }
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://aumgupta.github.io/abyss-jellyfin/#website",
+          "name": "Abyss for Jellyfin",
+          "url": "https://aumgupta.github.io/abyss-jellyfin/",
+          "inLanguage": "en",
+          "about": { "@id": "https://aumgupta.github.io/abyss-jellyfin/#software" }
+        }
+      ]
     }
     </script>
     <meta name="google-site-verification" content="Z8E3-pVAJW5oXDoSQWsc4C7W7ee8wz_pQ5ddDQiG6jE" />
 </head>
 
 <body>
+    <a class="skip-link" href="#install">Skip to install</a>
 
-    <div class="bg-orb orb-1" aria-hidden="true"></div>
-    <div class="bg-orb orb-2" aria-hidden="true"></div>
-    <div class="bg-orb orb-3" aria-hidden="true"></div>
+    <svg class="defs" width="0" height="0" aria-hidden="true" focusable="false">
+        <filter id="sketch" x="-10%" y="-10%" width="120%" height="120%">
+            <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7" result="n" />
+            <feDisplacementMap in="SourceGraphic" in2="n" scale="3.2" xChannelSelector="R" yChannelSelector="G" />
+        </filter>
+    </svg>
 
-    <!--NAV-->
-    <nav class="nav" id="nav" role="navigation" aria-label="Main navigation">
-        <div class="nav-inner">
-            <a href="#" class="nav-logo" aria-label="Abyss home">
-                <img src="assets/favicon/apple-touch-icon.png" alt="Abyss logo" class="nav-icon" width="26"
-                    height="26" />
-                <span>Abyss</span>
-            </a>
-            <div class="nav-links">
-                <a href="#features">Features</a>
-                <a href="#preview">Preview</a>
-                <a href="#customise">Customise</a>
-                <a href="#install">Install</a>
-                <a href="https://github.com/AumGupta/abyss-jellyfin" target="_blank" rel="noopener noreferrer"
-                    class="nav-github" aria-label="View on GitHub">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                        <path
-                            d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2z" />
-                    </svg>
-                    GitHub
-                </a>
-            </div>
-            <!-- Hamburger button (mobile only) -->
-            <button class="nav-hamburger" id="nav-hamburger" aria-label="Open menu" aria-expanded="false">
-                <span></span><span></span><span></span>
-            </button>
-        </div>
-        <!-- Mobile menu -->
-        <div class="nav-mobile" id="nav-mobile" aria-hidden="true">
+    <div class="top-shade" aria-hidden="true"></div>
+
+    <!-- TOP BAR (white UI inverts over the video and images) -->
+    <header class="bar" id="nav">
+        <a href="#top" class="bar-logo" aria-label="Abyss, back to start">
+            <img src="assets/favicon/apple-touch-icon.png" alt="" width="22" height="22" />
+            <span>Abyss</span>
+        </a>
+        <nav class="bar-nav" aria-label="Main navigation">
             <a href="#features">Features</a>
             <a href="#preview">Preview</a>
             <a href="#customise">Customise</a>
             <a href="#install">Install</a>
-            <a href="https://github.com/AumGupta/abyss-jellyfin" target="_blank" rel="noopener noreferrer">GitHub</a>
-        </div>
-    </nav>
+        </nav>
+        <span class="bar-percent" aria-hidden="true">[<span class="js-percent">00</span>%]</span>
+        <button class="menu-toggle" id="nav-hamburger" type="button" aria-label="Open menu" aria-expanded="false"
+            aria-controls="nav-mobile">[ Menu ]</button>
+    </header>
+    <div class="menu-panel" id="nav-mobile" aria-hidden="true">
+        <a href="#features">Features</a>
+        <a href="#preview">Preview</a>
+        <a href="#customise">Customise</a>
+        <a href="#install">Install</a>
+        <a href="https://github.com/AumGupta/abyss-jellyfin" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </div>
 
-    <!--HERO-->
-    <section class="hero" id="hero" aria-labelledby="hero-title">
-        <div class="hero-content reveal">
-            <div class="hero-badge">For Jellyfin</div>
-            <h1 class="hero-title" id="hero-title">Abyss</h1>
-            <p class="hero-sub">A clean, minimal dark theme. Frosted glass surfaces,<br>refined typography, and smooth
-                transitions.</p>
-            <div class="hero-actions">
-                <a href="#install" class="btn btn-primary">Download Now</a>
-                <a href="https://github.com/AumGupta/abyss-jellyfin" target="_blank" rel="noopener noreferrer"
-                    class="btn btn-ghost">View on GitHub</a>
-            </div>
-        </div>
-        <div class="hero-image reveal reveal-delay">
-            <div class="screenshot-frame video-frame">
-                <button class="video-facade" type="button" data-video-id="CAjI7qgvJzo"
-                    aria-label="Play the Abyss theme demo">
-                    <picture>
-                        <source srcset="assets/images/demo-thumbnail.webp" type="image/webp" />
-                        <img src="assets/images/demo-thumbnail.png" alt="Abyss theme for Jellyfin" width="1280"
-                            height="684" fetchpriority="high" />
-                    </picture>
-                </button>
-            </div>
-        </div>
-    </section>
+    <main class="stage" id="stage">
+        <div class="stage-sticky" id="stage-sticky">
+            <div class="track" id="track">
 
-    <!--FEATURES-->
-    <section class="section" id="features" aria-labelledby="features-title">
-        <div class="section-inner">
-            <div class="section-label reveal">Features</div>
-            <h2 class="section-title reveal" id="features-title">Crafted for clarity.</h2>
-            <p class="section-desc reveal">Every element - from toasts and dialogs to the media player OSD - has been
-                considered and styled. Here is what Abyss brings to your Jellyfin.</p>
-            <div class="features-grid" role="list">
+                <!-- HERO -->
+                <section class="panel panel-hero" id="top" data-name="Abyss" aria-labelledby="hero-title">
+                    <div class="hero-media" aria-hidden="true">
+                        <picture class="hero-poster">
+                            <source srcset="assets/images/1.webp" type="image/webp" />
+                            <img src="assets/images/1.png" alt="" width="2857" height="1800" fetchpriority="high" />
+                        </picture>
+                        <div class="hero-video">
+                            <div id="bg-video-player"></div>
+                        </div>
+                        <div class="hero-shade"></div>
+                    </div>
 
-                <article class="feature-card reveal" role="listitem">
-                    <div class="feature-icon" aria-hidden="true">
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                            stroke-width="1.8">
-                            <path
-                                d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
+                    <div class="hero-title-block">
+                        <h1 class="hero-title" id="hero-title">Abyss<span class="sr-only">,</span>
+                            <span class="hero-title-sub">The only Jellyfin theme you need</span>
+                        </h1>
+                        <div class="hero-actions">
+                            <button class="video-facade" type="button" data-video-id="CAjI7qgvJzo"
+                                aria-haspopup="dialog">[ Watch full preview ]</button>
+                            <a href="#install" class="text-btn hero-download">[ Download ]</a>
+                        </div>
+                    </div>
+
+                    <dl class="hero-meta">
+                        <div class="meta-cell">
+                            <dt class="sr-only">Latest release</dt>
+                            <dd>[<span data-version>Latest</span>]</dd>
+                        </div>
+                        <div class="meta-cell">
+                            <div>
+                                <dt>Type</dt>
+                                <dd>Theme and installer</dd>
+                            </div>
+                            <div>
+                                <dt>Works with</dt>
+                                <dd>Jellyfin 10.10 to 12.1</dd>
+                            </div>
+                        </div>
+                        <div class="meta-cell">
+                            <div>
+                                <dt>License</dt>
+                                <dd>MIT, free</dd>
+                            </div>
+                        </div>
+                        <div class="meta-cell">
+                            <div>
+                                <dt>Platforms</dt>
+                                <dd>Windows, macOS, Linux, Docker</dd>
+                            </div>
+                        </div>
+                        <div class="meta-cell">
+                            <dt>What it styles</dt>
+                            <dd>
+                                <ul class="plain-list">
+                                    <li>Home and libraries</li>
+                                    <li>Detail pages</li>
+                                    <li>Video and music player</li>
+                                    <li>Dialogs, menus and toasts</li>
+                                    <li>Login and search</li>
+                                </ul>
+                            </dd>
+                        </div>
+                    </dl>
+                </section>
+
+                <!-- STATEMENT -->
+                <section class="panel panel-intro" data-name="About" aria-label="About Abyss">
+                    <p class="statement">Jellyfin, reskinned almost everywhere. Frosted glass, quiet type, and
+                        motion that never snaps.</p>
+                    <p class="intro-aside">Abyss is one stylesheet that restyles the Jellyfin web client from the
+                        home screen to the player. Paste one line into your Custom CSS, or let the installer set up
+                        the theme, home sections and the Spotlight banner for you.</p>
+                </section>
+
+                <!-- FEATURES -->
+                <section class="panel panel-features" id="features" data-name="Features"
+                    aria-labelledby="features-title">
+                    <header class="panel-head">
+                        <h2 class="panel-title" id="features-title">Crafted for clarity.</h2>
+                        <svg class="scribble-underline" viewBox="0 0 320 24" aria-hidden="true">
+                            <path pathLength="1" d="M4 15 C 60 7, 120 19, 180 11 S 280 6, 316 13" />
+                            <path pathLength="1" d="M40 20 C 110 15, 190 21, 290 16" />
                         </svg>
+                    </header>
+                    <div class="features-list" role="list">
+                        <article class="feature" role="listitem">
+                            <svg class="sketch" viewBox="0 0 120 120" aria-hidden="true">
+                                <path pathLength="1" d="M60 12 C59 30 61 50 60 74" />
+                                <path pathLength="1" d="M40 55 C47 62 53 69 60 76 C67 68 73 62 81 54" />
+                                <path pathLength="1" d="M17 70 C17 82 18 92 18 99 C18 104 21 105 26 105 L95 104 C100 104 102 102 102 97 L103 70" />
+                                <path pathLength="1" d="M88 92 l6 0" />
+                            </svg>
+                            <h3>One-click installer</h3>
+                            <p>Run <code>abyss-setup-vX.X.X</code> for your platform. It applies the CSS, sets the
+                                dark theme, orders your home sections, installs Spotlight and restarts Jellyfin.</p>
+                        </article>
+                        <article class="feature" role="listitem">
+                            <svg class="sketch" viewBox="0 0 120 120" aria-hidden="true">
+                                <path pathLength="1" d="M14 36 C40 35 80 37 106 35 C107 52 105 70 106 86 C80 87 40 85 14 87 C13 70 15 52 14 36 Z" />
+                                <path pathLength="1" d="M50 50 C50 58 51 66 50 73 C58 69 64 65 70 61 C64 57 57 53 50 50 Z" />
+                                <path pathLength="1" d="M22 78 C40 78 50 79 64 78" />
+                                <path pathLength="1" d="M98 24 l9 -10 M104 32 l12 -3 M90 20 l1 -12" />
+                            </svg>
+                            <h3>Spotlight home banner</h3>
+                            <p>A cinematic banner for your current Continue Watching item, with the backdrop,
+                                rating, runtime and score, and a button to resume where you stopped.</p>
+                        </article>
+                        <article class="feature" role="listitem">
+                            <svg class="sketch" viewBox="0 0 120 120" aria-hidden="true">
+                                <path pathLength="1" d="M16 20 C34 21 54 19 72 20 C73 38 71 56 72 74 C54 75 34 73 16 74 C15 56 17 38 16 20 Z" />
+                                <path pathLength="1" d="M44 44 C64 45 84 43 104 44 C105 63 103 82 104 100 C84 101 64 99 44 100 C43 82 45 63 44 44 Z" />
+                                <path pathLength="1" d="M54 60 q10 -6 20 0 t22 0" />
+                                <path pathLength="1" d="M54 72 q10 -6 20 0 t22 0" />
+                                <path pathLength="1" d="M54 84 q10 -6 20 0" />
+                            </svg>
+                            <h3>Frosted glass surfaces</h3>
+                            <p>The header, drawer, dialogs, toasts and footer blur what sits behind them, so every
+                                layer reads as depth rather than another box.</p>
+                        </article>
+                        <article class="feature" role="listitem">
+                            <svg class="sketch" viewBox="0 0 120 120" aria-hidden="true">
+                                <path pathLength="1" d="M60 100 C24 76 20 50 34 40 C46 32 57 39 60 48 C63 39 74 32 86 40 C100 50 96 76 60 100 Z" />
+                                <path pathLength="1" d="M16 34 C10 42 10 52 16 60" />
+                                <path pathLength="1" d="M104 34 C110 42 110 52 104 60" />
+                                <path pathLength="1" d="M28 18 l4 8 M60 10 l0 10 M92 18 l-4 8" />
+                            </svg>
+                            <h3>Motion that never snaps</h3>
+                            <p>Home rows fade up in sequence on load, the favourite heart springs, and every
+                                transition runs on a tuned <code>cubic-bezier</code> curve.</p>
+                        </article>
+                        <article class="feature" role="listitem">
+                            <svg class="sketch" viewBox="0 0 120 120" aria-hidden="true">
+                                <path pathLength="1" d="M14 30 C14 22 16 16 28 16 M92 16 C104 16 106 22 106 30 M106 90 C106 100 104 104 92 104 M28 104 C16 104 14 100 14 90" />
+                                <path pathLength="1" d="M46 38 L47 90 L60 78 L70 98 L79 94 L69 74 L87 73 Z" />
+                            </svg>
+                            <h3>Every element styled</h3>
+                            <p>Cards, sliders, inputs, the player controls, chapter thumbnails, cast photos at nine
+                                breakpoints, the login page and the metadata manager.</p>
+                        </article>
+                        <article class="feature" role="listitem">
+                            <svg class="sketch" viewBox="0 0 120 120" aria-hidden="true">
+                                <path pathLength="1" d="M14 24 C32 25 52 23 70 24 C71 40 69 56 70 70 C52 71 32 69 14 70 C13 56 15 40 14 24 Z M14 36 C32 37 52 35 70 36" />
+                                <path pathLength="1" d="M46 50 C64 51 86 49 106 50 C107 67 105 84 106 100 C86 101 64 99 46 100 C45 84 47 67 46 50 Z M46 62 C64 63 86 61 106 62" />
+                                <path pathLength="1" d="M62 80 C66 84 69 87 72 90 C78 82 85 74 94 66" />
+                            </svg>
+                            <h3>Jellyfin 12 ready</h3>
+                            <p>Styles both the new Modern (MUI) interface and the Desktop (Legacy) one, with a Lite
+                                mode for TVs and low-power devices.</p>
+                        </article>
                     </div>
-                    <h3>One-Click Installer</h3>
-                    <p>Download <code>abyss-setup.exe</code> and run it. It applies the CSS, sets the dark theme,
-                        configures home sections, installs Spotlight, and restarts Jellyfin - fully automatic.</p>
-                </article>
+                </section>
 
-                <article class="feature-card reveal" role="listitem">
-                    <div class="feature-icon" aria-hidden="true">
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                            stroke-width="1.8">
-                            <rect x="2" y="3" width="20" height="14" rx="2" />
-                            <path d="M8 21h8M12 17v4" />
-                        </svg>
-                    </div>
-                    <h3>Spotlight Home Banner</h3>
-                    <p>A cinematic banner shows your current Continue Watching item - backdrop image, metadata pills for
-                        rating, runtime, and score, and a direct resume button.</p>
-                </article>
-
-                <article class="feature-card reveal" role="listitem">
-                    <div class="feature-icon" aria-hidden="true">
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                            stroke-width="1.8">
-                            <rect x="3" y="3" width="18" height="18" rx="4" />
-                            <path d="M3 9h18" />
-                        </svg>
-                    </div>
-                    <h3>Frosted Glass UI</h3>
-                    <p>Header, drawer, dialogs, toasts, and footer all use <code>backdrop-filter</code> blur. Every
-                        surface layers naturally for depth without feeling heavy.</p>
-                </article>
-
-                <article class="feature-card reveal" role="listitem">
-                    <div class="feature-icon" aria-hidden="true">
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                            stroke-width="1.8">
-                            <circle cx="12" cy="12" r="9" />
-                            <path d="M12 7v5l3 3" />
-                        </svg>
-                    </div>
-                    <h3>Animations Throughout</h3>
-                    <p>Home sections fade up with staggered entrance animations on load. The favourite button has a
-                        spring pop. Every interaction uses tuned <code>cubic-bezier</code> easing - nothing snaps.</p>
-                </article>
-
-                <article class="feature-card reveal" role="listitem">
-                    <div class="feature-icon" aria-hidden="true">
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                            stroke-width="1.8">
-                            <rect x="2" y="4" width="6" height="16" rx="2" />
-                            <rect x="10" y="4" width="12" height="7" rx="2" />
-                            <rect x="10" y="13" width="12" height="7" rx="2" />
-                        </svg>
-                    </div>
-                    <h3>Every Element Targeted</h3>
-                    <p>Cards, sliders, checkboxes, form inputs, the OSD, now playing bar, chapter thumbnails, search
-                        page, cast thumbnails at 9 breakpoints, login page, detail pages, and the metadata manager.</p>
-                </article>
-
-                <article class="feature-card reveal" role="listitem">
-                    <div class="feature-icon" aria-hidden="true">
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                            stroke-width="1.8">
-                            <path d="M4 7h16M4 12h10M4 17h7" />
-                        </svg>
-                    </div>
-                    <h3>Refined Typography</h3>
-                    <p>Google Sans throughout, with consistent weight and spacing. Section titles, card text, and
-                        metadata sit in a clear visual hierarchy at every screen size.</p>
-                </article>
-
-            </div>
-        </div>
-    </section>
-
-    <!--PREVIEW-->
-    <section class="section section-dark" id="preview" aria-labelledby="preview-title">
-        <div class="section-inner">
-            <div class="section-label reveal">Preview</div>
-            <h2 class="section-title reveal" id="preview-title">See it in action.</h2>
-            <div class="preview-grid">
-
-                <div class="preview-item preview-full reveal">
-                    <picture><source srcset="assets/images/1.webp" type="image/webp" /><img
-                            src="assets/images/1.png" alt="Abyss theme home screen" width="2857" height="1800"
-                            loading="lazy" decoding="async" /></picture>
-                    <span class="preview-caption">Home</span>
-                </div>
-
-                <div class="preview-row reveal">
-                    <div class="preview-item preview-sidebar">
-                        <picture><source srcset="assets/images/2.webp" type="image/webp" /><img
-                                src="assets/images/2.png" alt="Abyss sidebar navigation" width="671" height="1747"
-                                loading="lazy" decoding="async" /></picture>
-                        <span class="preview-caption">Sidebar</span>
-                    </div>
-                    <div class="preview-item preview-stretch">
-                        <picture><source srcset="assets/images/3.webp" type="image/webp" /><img
-                                src="assets/images/3.png" alt="Abyss video player" width="2880" height="1800"
-                                loading="lazy" decoding="async" /></picture>
-                        <span class="preview-caption">Player</span>
-                    </div>
-                </div>
-
-                <div class="preview-row reveal">
-                    <div class="preview-item preview-stretch">
-                        <picture><source srcset="assets/images/5.webp" type="image/webp" /><img
-                                src="assets/images/5.png" alt="Abyss card layout" width="806" height="1399"
-                                loading="lazy" decoding="async" /></picture>
-                        <span class="preview-caption">Cards</span>
-                    </div>
-                    <div class="preview-col">
-                        <div class="preview-item">
-                            <picture><source srcset="assets/images/4.webp" type="image/webp" /><img
-                                    src="assets/images/4.png" alt="Abyss card hover state" width="1566" height="1159"
+                <!-- PREVIEW -->
+                <section class="panel panel-preview" id="preview" data-name="Preview"
+                    aria-labelledby="preview-title">
+                    <header class="panel-head preview-head">
+                        <h2 class="panel-title" id="preview-title">See it in action.</h2>
+                        <p class="panel-desc">Home, libraries, the player and music, all in the Jellyfin web client
+                            with Abyss loaded.</p>
+                    </header>
+                    <div class="gallery">
+                        <figure class="shot shot-wide">
+                            <picture><source srcset="assets/images/1.webp" type="image/webp" /><img
+                                    src="assets/images/1.png" alt="Abyss theme home screen" width="2857" height="1800"
                                     loading="lazy" decoding="async" /></picture>
-                            <span class="preview-caption">Card Hover</span>
-                        </div>
-                        <div class="preview-item">
-                            <picture><source srcset="assets/images/6.webp" type="image/webp" /><img
-                                    src="assets/images/6.png" alt="Abyss UI detail" width="517" height="136"
+                            <figcaption>[ Home ]</figcaption>
+                        </figure>
+                        <figure class="shot shot-tall">
+                            <picture><source srcset="assets/images/2.webp" type="image/webp" /><img
+                                    src="assets/images/2.png" alt="Abyss sidebar navigation" width="671" height="1747"
                                     loading="lazy" decoding="async" /></picture>
-                            <span class="preview-caption">UI Detail</span>
+                            <figcaption>[ Sidebar ]</figcaption>
+                        </figure>
+                        <figure class="shot shot-wide">
+                            <picture><source srcset="assets/images/3.webp" type="image/webp" /><img
+                                    src="assets/images/3.png" alt="Abyss video player" width="2880" height="1800"
+                                    loading="lazy" decoding="async" /></picture>
+                            <figcaption>[ Player ]</figcaption>
+                        </figure>
+                        <figure class="shot shot-tall">
+                            <picture><source srcset="assets/images/5.webp" type="image/webp" /><img
+                                    src="assets/images/5.png" alt="Abyss card layout" width="806" height="1399"
+                                    loading="lazy" decoding="async" /></picture>
+                            <figcaption>[ Cards ]</figcaption>
+                        </figure>
+                        <div class="shot-col">
+                            <figure class="shot">
+                                <picture><source srcset="assets/images/4.webp" type="image/webp" /><img
+                                        src="assets/images/4.png" alt="Abyss card hover state" width="1566"
+                                        height="1159" loading="lazy" decoding="async" /></picture>
+                                <figcaption>[ Card hover ]</figcaption>
+                            </figure>
+                            <figure class="shot">
+                                <picture><source srcset="assets/images/6.webp" type="image/webp" /><img
+                                        src="assets/images/6.png" alt="Abyss UI detail" width="517" height="136"
+                                        loading="lazy" decoding="async" /></picture>
+                                <figcaption>[ UI detail ]</figcaption>
+                            </figure>
                         </div>
+                        <figure class="shot shot-wide">
+                            <picture><source srcset="assets/images/movies-1.webp" type="image/webp" /><img
+                                    src="assets/images/movies-1.png" alt="Abyss movies library" width="2823"
+                                    height="1799" loading="lazy" decoding="async" /></picture>
+                            <figcaption>[ Movies ]</figcaption>
+                        </figure>
+                        <figure class="shot shot-wide">
+                            <picture><source srcset="assets/images/shows-1.webp" type="image/webp" /><img
+                                    src="assets/images/shows-1.png" alt="Abyss shows library" width="2852"
+                                    height="1799" loading="lazy" decoding="async" /></picture>
+                            <figcaption>[ Shows ]</figcaption>
+                        </figure>
+                        <figure class="shot shot-wide">
+                            <picture><source srcset="assets/images/music1.webp" type="image/webp" /><img
+                                    src="assets/images/music1.png" alt="Abyss music suggestions" width="2861"
+                                    height="1800" loading="lazy" decoding="async" /></picture>
+                            <figcaption>[ Music ]</figcaption>
+                        </figure>
+                        <figure class="shot shot-wide">
+                            <picture><source srcset="assets/images/music2.webp" type="image/webp" /><img
+                                    src="assets/images/music2.png" alt="Abyss music albums grid" width="2859"
+                                    height="1800" loading="lazy" decoding="async" /></picture>
+                            <figcaption>[ Music albums ]</figcaption>
+                        </figure>
+                        <figure class="shot shot-wide">
+                            <picture><source srcset="assets/images/music3.webp" type="image/webp" /><img
+                                    src="assets/images/music3.png" alt="Abyss now playing screen" width="2854"
+                                    height="1800" loading="lazy" decoding="async" /></picture>
+                            <figcaption>[ Now playing ]</figcaption>
+                        </figure>
+                        <figure class="shot shot-wide">
+                            <picture><source srcset="assets/images/music4.webp" type="image/webp" /><img
+                                    src="assets/images/music4.png" alt="Abyss music queue" width="2856"
+                                    height="1800" loading="lazy" decoding="async" /></picture>
+                            <figcaption>[ Queue ]</figcaption>
+                        </figure>
                     </div>
-                </div>
+                </section>
 
-                <div class="preview-row reveal">
-                    <div class="preview-item preview-half">
-                        <picture><source srcset="assets/images/movies-1.webp" type="image/webp" /><img
-                                src="assets/images/movies-1.png" alt="Abyss movies library" width="2823" height="1799"
-                                loading="lazy" decoding="async" /></picture>
-                        <span class="preview-caption">Movies</span>
-                    </div>
-                    <div class="preview-item preview-half">
-                        <picture><source srcset="assets/images/shows-1.webp" type="image/webp" /><img
-                                src="assets/images/shows-1.png" alt="Abyss shows library" width="2852" height="1799"
-                                loading="lazy" decoding="async" /></picture>
-                        <span class="preview-caption">Shows</span>
-                    </div>
-                </div>
-
-                <div class="preview-row reveal">
-                    <div class="preview-item preview-half">
-                        <picture><source srcset="assets/images/music1.webp" type="image/webp" /><img
-                                src="assets/images/music1.png" alt="Abyss music suggestions" width="2861" height="1800"
-                                loading="lazy" decoding="async" /></picture>
-                        <span class="preview-caption">Music</span>
-                    </div>
-                    <div class="preview-item preview-half">
-                        <picture><source srcset="assets/images/music2.webp" type="image/webp" /><img
-                                src="assets/images/music2.png" alt="Abyss music albums grid" width="2859" height="1800"
-                                loading="lazy" decoding="async" /></picture>
-                        <span class="preview-caption">Music Albums</span>
-                    </div>
-                </div>
-                <div class="preview-row reveal">
-                    <div class="preview-item preview-half">
-                        <picture><source srcset="assets/images/music3.webp" type="image/webp" /><img
-                                src="assets/images/music3.png" alt="Abyss now playing screen" width="2854" height="1800"
-                                loading="lazy" decoding="async" /></picture>
-                        <span class="preview-caption">Now Playing</span>
-                    </div>
-                    <div class="preview-item preview-half">
-                        <picture><source srcset="assets/images/music4.webp" type="image/webp" /><img
-                                src="assets/images/music4.png" alt="Abyss music queue" width="2856" height="1800"
-                                loading="lazy" decoding="async" /></picture>
-                        <span class="preview-caption">Queue</span>
-                    </div>
-                </div>
-
-            </div>
-        </div>
-    </section>
-
-    <!--CUSTOMISATION-->
-    <section class="section" id="customise" aria-labelledby="customise-title">
-        <div class="section-inner">
-            <div class="section-label reveal">Customisation</div>
-            <h2 class="section-title reveal" id="customise-title">Make it yours.</h2>
-            <p class="section-desc reveal">Override variables after your import. Use the controls on the right to
-                preview changes live in the code.</p>
-
-            <div class="customise-layout reveal">
-                <div class="customise-code">
-                    <div class="code-block" style="margin-bottom:0;">
-                        <div class="code-header">
-                            <span class="code-lang">css</span>
-                            <button class="copy-btn" data-target="custom-code">Copy</button>
+                <!-- CUSTOMISE -->
+                <section class="panel panel-customise" id="customise" data-name="Customise"
+                    aria-labelledby="customise-title">
+                    <div class="customise-main">
+                        <header class="panel-head">
+                            <h2 class="panel-title" id="customise-title">Make it yours.</h2>
+                            <p class="panel-desc">Override three variables after the import line. Pick a colour or a
+                                corner radius here and the code, the sample and this page follow.</p>
+                        </header>
+                        <div class="customise-controls">
+                            <fieldset class="control">
+                            <legend class="label">Accent colour</legend>
+                            <div class="swatches">
+                                <button class="swatch active" type="button" style="--c: 245, 245, 247"
+                                    data-val="245, 245, 247" aria-pressed="true"><span>Default</span></button>
+                                <button class="swatch" type="button" style="--c: 255, 250, 240"
+                                    data-val="255, 250, 240" aria-pressed="false"><span>Warm</span></button>
+                                <button class="swatch" type="button" style="--c: 100, 160, 255"
+                                    data-val="100, 160, 255" aria-pressed="false"><span>Blue</span></button>
+                                <button class="swatch" type="button" style="--c: 50, 200, 180" data-val="50, 200, 180"
+                                    aria-pressed="false"><span>Teal</span></button>
+                                <button class="swatch" type="button" style="--c: 255, 100, 120"
+                                    data-val="255, 100, 120" aria-pressed="false"><span>Rose</span></button>
+                            </div>
+                        </fieldset>
+                            <div class="control">
+                            <label class="label" for="radius-slider">Corner radius
+                                [<span class="radius-display">12px</span>]</label>
+                            <input type="range" id="radius-slider" class="radius-slider" min="0" max="24" step="1"
+                                value="12" />
+                                <div class="radius-stops" role="group" aria-label="Corner radius presets">
+                                <button type="button" data-val="0">0</button>
+                                <button type="button" data-val="4">4</button>
+                                <button type="button" data-val="8">8</button>
+                                <button type="button" data-val="12">12</button>
+                                <button type="button" data-val="16">16</button>
+                                <button type="button" data-val="20">20</button>
+                                <button type="button" data-val="24">24</button>
+                            </div>
+                            </div>
                         </div>
-                        <pre id="custom-code"><code><span class="prop">@import</span> <span class="val">url</span>(<span class="str">'https://cdn.jsdelivr.net/gh/AumGupta/abyss-jellyfin@main/abyss.css'</span>);
+                        <div class="code-block">
+                            <div class="code-header">
+                                <span class="label">Custom CSS</span>
+                                <button class="copy-btn text-btn" type="button" data-target="custom-code">[ Copy ]</button>
+                            </div>
+                            <pre id="custom-code"><code><span class="tk-at">@import</span> url(<span class="tk-str">'https://cdn.jsdelivr.net/gh/AumGupta/abyss-jellyfin@main/abyss.css'</span>);
 
-<span class="c">/* Accent colour 
-   Format: R, G, B  (no rgb() wrapper)
-   Used for highlights, active states, progress bars. */</span>
-<span class="sel">:root</span> {
-    <span class="var">--abyss-accent</span>:    <span class="val accent-val">245, 245, 247</span>;
-    <span class="var">--abyss-radius</span>:    <span class="val radius-val">12px</span>;
-    <span class="var">--abyss-indicator</span>: <span class="val">55, 55, 55</span>;
+<span class="tk-c">/* Accent colour as R, G, B (no rgb() wrapper) */</span>
+<span class="tk-sel">:root</span> {
+    <span class="tk-var">--abyss-accent</span>: <span class="tk-val accent-val">245, 245, 247</span>;
+    <span class="tk-var">--abyss-accent-channel</span>: <span class="tk-val accent-channel-val">245 245 247</span>;
+    <span class="tk-var">--abyss-radius</span>: <span class="tk-val radius-val">12px</span>;
+    <span class="tk-var">--abyss-indicator</span>: <span class="tk-val">55, 55, 55</span>;
 }
 
-<span class="c">/* Custom font: Import any Google Font and override body. */</span>
-<span class="prop">@import</span> <span class="val">url</span>(<span class="str">'
-    https://fonts.googleapis.com/css2?family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&display=swap'</span>);
-
-<span class="sel">body</span> {
-    <span class="var">font-family</span>: <span class="val">"Google Sans"</span>, sans-serif;
+<span class="tk-c">/* Optional: swap the font */</span>
+<span class="tk-at">@import</span> url(<span class="tk-str">'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap'</span>);
+<span class="tk-sel">body</span> {
+    <span class="tk-var">font-family</span>: <span class="tk-str">"Inter"</span>, sans-serif;
 }</code></pre>
-                    </div>
-                </div>
-
-                <div class="customise-sidebar">
-                    <div class="customise-block">
-                        <p class="customise-block-label">Accent colour</p>
-                        <div class="accent-swatches">
-                            <button class="swatch active" style="--c: 245,245,247" data-val="245, 245, 247"
-                                data-label="Default" aria-label="Default accent colour" aria-pressed="true"></button>
-                            <button class="swatch" style="--c: 255,250,240" data-val="255, 250, 240" data-label="Warm"
-                                aria-label="Warm accent colour" aria-pressed="false"></button>
-                            <button class="swatch" style="--c: 100,160,255" data-val="100, 160, 255" data-label="Blue"
-                                aria-label="Blue accent colour" aria-pressed="false"></button>
-                            <button class="swatch" style="--c: 50,200,180" data-val="50, 200, 180" data-label="Teal"
-                                aria-label="Teal accent colour" aria-pressed="false"></button>
-                            <button class="swatch" style="--c: 255,100,120" data-val="255, 100, 120" data-label="Rose"
-                                aria-label="Rose accent colour" aria-pressed="false"></button>
                         </div>
                     </div>
-
-                    <div class="customise-block">
-                        <p class="customise-block-label">Corner radius - <span class="radius-display">12px</span></p>
-                        <div class="radius-slider-wrap">
-                            <input type="range" id="radius-slider" class="radius-slider" min="0" max="24" step="1"
-                                value="12" aria-label="Corner radius" aria-valuemin="0" aria-valuemax="24"
-                                aria-valuenow="12" />
-                            <div class="radius-stops" aria-label="Corner radius presets">
-                                <button type="button" data-val="0" aria-label="Set corner radius to 0 pixels">0</button>
-                                <button type="button" data-val="4" aria-label="Set corner radius to 4 pixels">4</button>
-                                <button type="button" data-val="8" aria-label="Set corner radius to 8 pixels">8</button>
-                                <button type="button" data-val="12" aria-label="Set corner radius to 12 pixels">12</button>
-                                <button type="button" data-val="16" aria-label="Set corner radius to 16 pixels">16</button>
-                                <button type="button" data-val="20" aria-label="Set corner radius to 20 pixels">20</button>
-                                <button type="button" data-val="24" aria-label="Set corner radius to 24 pixels">24</button>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="customise-block">
-                        <p class="customise-block-label">Preview</p>
-                        <div class="radius-preview-row">
-                            <div class="prev-card" id="prev-card">
-                                <div class="prev-card-img">
-                                    <div class="prev-card-overlay">
-                                        <div class="prev-play-btn" id="prev-play-btn">
-                                            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-                                                <path d="M8 5v14l11-7z" />
-                                            </svg>
-                                        </div>
-                                    </div>
-                                    <div class="prev-card-bar">
-                                        <div class="prev-card-progress" id="prev-card-progress"></div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="prev-listitem" id="prev-listitem">
-                                <div class="prev-listitem-icon" id="prev-listitem-icon">
+                    <div class="customise-side">
+                        <div class="sample" aria-label="Live sample of the accent and radius">
+                            <div class="sample-card" id="prev-card">
+                                <span class="sample-play" id="prev-play-btn" aria-hidden="true">
                                     <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
-                                        <path
-                                            d="M18 4l2 4h-3l-2-4h-2l2 4h-3l-2-4H8l2 4H7L5 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V4h-4z" />
+                                        <path d="M8 5v14l11-7z" />
                                     </svg>
-                                </div>
-                                <span>Movies</span>
+                                </span>
+                                <span class="sample-bar"><span class="sample-progress"></span></span>
                             </div>
-                            <div class="prev-nav">
-                                <div class="prev-nav-pill prev-nav-active" id="prev-nav-active">Home</div>
-                                <div class="prev-nav-pill" id="prev-nav-inactive">Favourites</div>
+                            <div class="sample-tabs" aria-hidden="true">
+                                <span class="sample-tab is-active">Home</span>
+                                <span class="sample-tab">Favourites</span>
                             </div>
                         </div>
-                    </div>
-
-                    <div class="customise-block">
-                        <p class="customise-block-label">Variables</p>
                         <table class="var-table">
+                            <caption class="sr-only">Theme variables</caption>
                             <tbody>
                                 <tr>
-                                    <td class="var-name"><code>--abyss-accent</code></td>
-                                    <td class="var-desc">Highlight colour (R, G, B)</td>
+                                    <th scope="row"><code>--abyss-accent</code></th>
+                                    <td>Highlight colour (R, G, B)</td>
                                 </tr>
                                 <tr>
-                                    <td class="var-name"><code>--abyss-radius</code></td>
-                                    <td class="var-desc">Global corner rounding</td>
+                                    <th scope="row"><code>--abyss-radius</code></th>
+                                    <td>Corner rounding everywhere</td>
                                 </tr>
                                 <tr>
-                                    <td class="var-name"><code>--abyss-indicator</code></td>
-                                    <td class="var-desc">Episode count pill colour</td>
+                                    <th scope="row"><code>--abyss-indicator</code></th>
+                                    <td>Episode count pill colour</td>
                                 </tr>
                             </tbody>
                         </table>
                     </div>
-                </div>
+                </section>
+
+                <!-- INSTALL (last panel, also the footer) -->
+                <section class="panel panel-install" id="install" data-name="Install" aria-labelledby="install-title">
+                    <div class="install-main">
+                        <header class="panel-head">
+                            <h2 class="panel-title" id="install-title">One click. Done.</h2>
+                            <p class="panel-desc">Pick your platform, download the installer and run it. It asks for
+                                your server address and admin login, then does the rest.</p>
+                        </header>
+
+                        <div class="os-picker" role="group" aria-label="Select your operating system">
+                            <button class="os-card" type="button" data-os="linux" aria-pressed="false">
+                                <span class="os-name">Linux</span><span class="os-ext">.sh</span>
+                            </button>
+                            <button class="os-card" type="button" data-os="macos" aria-pressed="false">
+                                <span class="os-name">macOS</span><span class="os-ext">.sh</span>
+                            </button>
+                            <button class="os-card" type="button" data-os="windows" aria-pressed="false">
+                                <span class="os-name">Windows</span><span class="os-ext">.exe</span>
+                            </button>
+                        </div>
+
+                        <a id="download-btn-active" href="https://github.com/AumGupta/abyss-jellyfin/releases/latest"
+                            target="_blank" rel="noopener noreferrer" class="download-btn">
+                            <span id="download-label-active">Download the installer</span>
+                            <svg width="22" height="22" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true">
+                                <path
+                                    d="M480-336 288-528l51-51 105 105v-342h72v342l105-105 51 51-192 192ZM263.72-192Q234-192 213-213.15T192-264v-72h72v72h432v-72h72v72q0 29.7-21.16 50.85Q725.68-192 695.96-192H263.72Z" />
+                            </svg>
+                        </a>
+                        <p class="install-note" id="install-note-active" aria-live="polite">Choose a platform
+                            above.</p>
+                    </div>
+
+                    <div class="install-side">
+
+                        <div class="install-links">
+                            <div>
+                                <p class="label">Install manually</p>
+                                <ul class="link-list">
+                                    <li><a href="https://github.com/AumGupta/abyss-jellyfin/blob/main/SETUP.md#manual-setup"
+                                            target="_blank" rel="noopener noreferrer">Manual setup</a></li>
+                                    <li><a href="https://github.com/AumGupta/abyss-jellyfin/blob/main/SETUP.md#docker"
+                                            target="_blank" rel="noopener noreferrer">Jellyfin in Docker</a></li>
+                                    <li><a href="https://github.com/AumGupta/abyss-jellyfin/blob/main/SETUP.md#plugin-support"
+                                            target="_blank" rel="noopener noreferrer">Plugin support</a></li>
+                                </ul>
+                            </div>
+                            <div>
+                                <p class="label">Project</p>
+                                <ul class="link-list">
+                                    <li><a href="https://github.com/AumGupta/abyss-jellyfin" target="_blank"
+                                            rel="noopener noreferrer">GitHub</a></li>
+                                    <li><a href="https://github.com/AumGupta/abyss-jellyfin/releases" target="_blank"
+                                            rel="noopener noreferrer">Releases</a></li>
+                                    <li><a href="https://github.com/AumGupta/abyss-jellyfin/issues" target="_blank"
+                                            rel="noopener noreferrer">Report an issue</a></li>
+                                    <li><a href="https://github.com/AumGupta/abyss-jellyfin/blob/main/LICENSE"
+                                            target="_blank" rel="noopener noreferrer">MIT License</a></li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <details class="install-details">
+                            <summary>Browser blocked the download?</summary>
+                            <div class="install-details-body">
+                                <p>Open the download menu, choose <strong>Keep</strong>, then <strong>Keep
+                                        anyway</strong>. New releases get this warning until they build a download
+                                    reputation. It does not mean the file is unsafe.</p>
+                                <p>The <code>.exe</code> is compiled from <a
+                                        href="https://github.com/AumGupta/abyss-jellyfin/blob/main/setup.ps1"
+                                        target="_blank" rel="noopener noreferrer"><code>setup.ps1</code></a> and the
+                                    <code>.sh</code> comes from <a
+                                        href="https://github.com/AumGupta/abyss-jellyfin/blob/main/setup.sh"
+                                        target="_blank" rel="noopener noreferrer"><code>setup.sh</code></a>, both built
+                                    by <a href="https://github.com/AumGupta/abyss-jellyfin/actions" target="_blank"
+                                        rel="noopener noreferrer">GitHub Actions</a> on every release. You can read
+                                    every line first.</p>
+                                <p>Your server address, username and password go only to your own Jellyfin server,
+                                    through the same API your browser uses to log in. Nothing is sent anywhere else
+                                    and nothing is stored.</p>
+                            </div>
+                        </details>
+
+                        <footer class="install-foot">
+                            <p>Made with care by <a href="https://github.com/AumGupta" target="_blank"
+                                    rel="noopener noreferrer">AumGupta</a>.</p>
+                            <a href="#top" class="text-btn" id="scroll-top" aria-label="Back to start">[ Back to start ]</a>
+                        </footer>
+                    </div>
+                </section>
+
             </div>
         </div>
-    </section>
+    </main>
 
-    <!--INSTALL-->
-    <section class="section section-install" id="install" aria-labelledby="install-title">
-        <div class="section-inner">
-            <div class="section-label reveal">Install</div>
-            <h2 class="section-title reveal" id="install-title">One click. Done.</h2>
-            <p class="section-desc reveal">Download the installer for your platform and run it. It handles everything.
-            </p>
+    <!-- Cursor label: a decorative stand-in for [ Watch full preview ] while it follows the pointer -->
+    <div class="cursor-label" id="cursor-label" aria-hidden="true">[ Watch full preview ]</div>
 
-            <!-- OS picker -->
-            <div class="os-picker reveal" role="group" aria-label="Select your operating system">
-                <button class="os-card" id="os-linux" data-os="linux" aria-pressed="false">
-                    <svg class="os-icon" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true">
-                        <g transform="matrix(55, 0, 0, 55, 67, -910)">
-                            <path fill-rule="evenodd" clip-rule="evenodd"
-                                d="M4.53918 2.40715C4.82145 1.0075 6.06066 0 7.49996 0C8.93926 0 10.1785 1.0075 10.4607 2.40715L10.798 4.07944C10.9743 4.9539 11.3217 5.78562 11.8205 6.52763L12.4009 7.39103C12.7631 7.92978 12.9999 8.5385 13.0979 9.17323C13.6747 9.22167 14.1803 9.58851 14.398 10.1283L14.8897 11.3474C15.1376 11.962 14.9583 12.665 14.4455 13.0887L12.5614 14.6458C12.0128 15.0992 11.2219 15.1193 10.6506 14.6944L9.89192 14.1301C9.88189 14.1227 9.87197 14.1151 9.86216 14.1074C9.48973 14.2075 9.09793 14.261 8.69355 14.261H6.30637C5.90201 14.261 5.51023 14.2076 5.13782 14.1074C5.12802 14.1151 5.11811 14.1227 5.10808 14.1301L4.34942 14.6944C3.77811 15.1193 2.98725 15.0992 2.43863 14.6458L0.55446 13.0887C0.0417175 12.665 -0.1376 11.962 0.110281 11.3474L0.602025 10.1283C0.819715 9.58854 1.32527 9.2217 1.90198 9.17324C2 8.5385 2.2368 7.92978 2.59897 7.39103L3.17938 6.52763C3.67818 5.78562 4.02557 4.9539 4.20193 4.07944L4.53918 2.40715ZM10.8445 9.47585C10.6345 9.63293 10.4642 9.84382 10.3561 10.0938L9.58799 11.8713C9.20026 12.0979 8.75209 12.2237 8.28465 12.2237H6.7153C6.24789 12.2237 5.79975 12.0979 5.41203 11.8714L4.64386 10.0938C4.53581 9.8438 4.36552 9.6329 4.15546 9.47582C4.18121 9.15355 4.2689 8.83503 4.41853 8.53826L5.67678 6.04259L5.68433 6.05007C6.68715 7.04458 8.31304 7.04458 9.31585 6.05007L9.32324 6.04274L10.5814 8.53825C10.7311 8.83504 10.8187 9.15357 10.8445 9.47585ZM9.04068 4.26906V3.05592H8.01353V3.85713C8.23151 3.90123 8.44506 3.97371 8.64848 4.07458L9.04068 4.26906ZM6.98638 3.85718V3.05592H5.95923V4.26919L6.3517 4.07458C6.55504 3.97375 6.7685 3.90129 6.98638 3.85718ZM2.03255 10.1864C1.82255 10.1864 1.6337 10.3132 1.55571 10.5066L1.06397 11.7257C0.981339 11.9306 1.04111 12.1649 1.21203 12.3062L3.0962 13.8633C3.27907 14.0144 3.54269 14.0211 3.73313 13.8795L4.49179 13.3152C4.6813 13.1743 4.74901 12.923 4.6557 12.7071L3.69976 10.4951C3.61884 10.3078 3.43316 10.1864 3.22771 10.1864H2.03255ZM13.4443 10.5066C13.3663 10.3132 13.1775 10.1864 12.9674 10.1864H11.7723C11.5668 10.1864 11.3812 10.3078 11.3002 10.4951L10.3443 12.7071C10.251 12.923 10.3187 13.1743 10.5082 13.3152L11.2669 13.8795C11.4573 14.0211 11.7209 14.0144 11.9038 13.8633L13.788 12.3062C13.9589 12.1649 14.0187 11.9306 13.936 11.7257L13.4443 10.5066ZM6.81106 4.98568C7.24481 4.7706 7.75537 4.7706 8.18912 4.98568L8.68739 5.23275L8.58955 5.32978C7.98786 5.92649 7.01232 5.92649 6.41063 5.32978L6.31279 5.23275L6.81106 4.98568Z" />
-                        </g>
-                    </svg>
-                    <span class="os-name">Linux</span>
-                    <span class="os-ext">.sh</span>
-                </button>
-                <button class="os-card" id="os-macos" data-os="macos" aria-pressed="false">
-                    <svg class="os-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                        <path
-                            d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z" />
-                    </svg>
-                    <span class="os-name">macOS</span>
-                    <span class="os-ext">.sh</span>
-                </button>
-                <button class="os-card" id="os-windows" data-os="windows" aria-pressed="false">
-                    <svg class="os-icon" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true">
-                        <path
-                            d="M517.5-442.5H831V-204q0 30.94-22.03 52.97Q786.94-129 756-129H517.5v-313.5Zm0-75V-831H756q30.94 0 52.97 22.03Q831-786.94 831-756v238.5H517.5Zm-75 0H129V-756q0-30.94 22.03-52.97Q173.06-831 204-831h238.5v313.5Zm0 75V-129H204q-30.94 0-52.97-22.03Q129-173.06 129-204v-238.5h313.5Z" />
-                    </svg>
-                    <span class="os-name">Windows</span>
-                    <span class="os-ext">.exe</span>
-                </button>
-            </div>
-
-            <!-- Download button; updates based on OS selection -->
-            <div class="install-download reveal">
-                <a id="download-btn-active" href="https://github.com/AumGupta/abyss-jellyfin/releases/latest"
-                    target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-large">
-                    <svg xmlns="http://www.w3.org/2000/svg" height="26px" viewBox="0 -960 960 960" width="26px"
-                        fill="#currentColor">
-                        <path
-                            d="M480-336 288-528l51-51 105 105v-342h72v342l105-105 51 51-192 192ZM263.72-192Q234-192 213-213.15T192-264v-72h72v72h432v-72h72v72q0 29.7-21.16 50.85Q725.68-192 695.96-192H263.72Z" />
-                    </svg>
-                    <span id="download-label-active">Select your platform above</span>
-                </a>
-                <p class="install-note" id="install-note-active">&nbsp;</p>
-            </div>
-            <details class="install-details reveal">
-                <summary>Download blocked? Here's why abyss-setup files are 100% safe.</summary>
-                <div class="install-details-body">
-                    <p>To download, click on the <strong>Three dots icon (&hellip;)</strong> &gt; <strong>Keep</strong>
-                        &gt;
-                        <strong>(Keep anyway)</strong>.
-                    </p>
-                    <p>Browsers may warn that the file is unsafe, this happens with new releases that have not yet built
-                        a download reputation as safe, but it doesn't imply it is not safe : )</p>
-                    <p>The <code>.exe</code> installer is automatically compiled from <a
-                            href="https://github.com/AumGupta/abyss-jellyfin/blob/main/setup.ps1" target="_blank"
-                            rel="noopener noreferrer"><code>setup.ps1</code></a> and the <code>.sh</code> installer from
-                        <a href="https://github.com/AumGupta/abyss-jellyfin/blob/main/setup.sh" target="_blank"
-                            rel="noopener noreferrer"><code>setup.sh</code></a> via <a
-                            href="https://github.com/AumGupta/abyss-jellyfin/actions" target="_blank"
-                            rel="noopener noreferrer">GitHub Actions</a> on every release. You can read every line
-                        before running.
-                    </p>
-                    <p>The installer asks for your Jellyfin server URL, admin username, and password. These are sent
-                        directly to your own local Jellyfin server using the standard Jellyfin API, the same one your
-                        browser uses when you log in. Nothing is sent to any external server and credentials are never
-                        stored anywhere.</p>
-                </div>
-            </details>
-
-            <div class="install-divider reveal"><span>or install manually</span></div>
-            <p class="install-manual-desc reveal">Don't wish to run the setup files? Install Abyss manually! Follow the
-                <strong><a href="https://github.com/AumGupta/abyss-jellyfin/blob/main/SETUP.md#manual-setup">Manual
-                        Setup</a></strong>.
-                <br>Use Jellyfin in Docker? Follow the
-                <strong><a href="https://github.com/AumGupta/abyss-jellyfin/blob/main/SETUP.md#docker">Docker
-                        Installation</a></strong> steps.
-                <br>
-                <br>Use additional plugins with Jellyfin? Follow the
-                <strong><a href="https://github.com/AumGupta/abyss-jellyfin/blob/main/SETUP.md#plugin-support">Plugin
-                        Support</a></strong> steps.
-            </p>
-
-            <div class="install-links reveal">
-                <a href="https://github.com/AumGupta/abyss-jellyfin/releases" target="_blank" rel="noopener noreferrer"
-                    class="btn btn-ghost">All Releases</a>
-                <a href="https://github.com/AumGupta/abyss-jellyfin" target="_blank" rel="noopener noreferrer"
-                    class="btn btn-ghost">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                        <path
-                            d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2z" />
-                    </svg>
-                    View on GitHub
-                </a>
-                <a href="https://github.com/AumGupta/abyss-jellyfin/issues" target="_blank" rel="noopener noreferrer"
-                    class="btn btn-ghost">Report an Issue</a>
-            </div>
+    <!-- Bottom bar: shade sits under the inverting ruler -->
+    <div class="bottom-shade" aria-hidden="true"></div>
+    <div class="ruler" aria-hidden="true">
+        <div class="ruler-track" id="ruler-track">
+            <span class="ruler-marker" id="ruler-marker" title="Drag to scroll"><span class="ruler-marker-label">[ Scroll ]</span></span>
         </div>
-    </section>
+    </div>
 
-    <!--FOOTER-->
-    <footer class="footer" role="contentinfo">
-        <div class="footer-inner">
-            <div class="footer-left">
-                <a href="#" class="nav-logo" aria-label="Abyss home">
-                    <img src="assets/favicon/apple-touch-icon.png" alt="Abyss logo" class="nav-icon" width="26"
-                        height="26" />
-                    <span>Abyss</span>
-                </a>
-                <p>A minimal dark theme for Jellyfin.</p>
-            </div>
-            <div class="footer-right">
-                <a href="https://github.com/AumGupta/abyss-jellyfin" target="_blank"
-                    rel="noopener noreferrer">GitHub</a>
-                <a href="https://github.com/AumGupta/abyss-jellyfin/releases" target="_blank"
-                    rel="noopener noreferrer">Releases</a>
-                <a href="https://github.com/AumGupta/abyss-jellyfin/issues" target="_blank"
-                    rel="noopener noreferrer">Issues</a>
-                <a href="https://github.com/AumGupta/abyss-jellyfin/blob/main/LICENSE" target="_blank"
-                    rel="noopener noreferrer">MIT License</a>
-            </div>
-        </div>
-        <div class="footer-bottom">
-            <p>Made with care by <a href="https://github.com/AumGupta" target="_blank"
-                    rel="noopener noreferrer">AumGupta</a>.</p>
-        </div>
-    </footer>
-
-    <!-- Scroll to top -->
-    <button class="scroll-top" id="scroll-top" aria-label="Scroll to top">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
-            stroke-linecap="round" stroke-linejoin="round">
-            <path d="M18 15l-6-6-6 6" />
-        </svg>
-    </button>
+    <!-- Full demo video, with sound -->
+    <dialog class="video-dialog" id="video-dialog" aria-label="Abyss demo video">
+        <button class="text-btn video-close" type="button" id="video-close">[ Close ]</button>
+        <div class="video-dialog-frame" id="video-dialog-frame"></div>
+    </dialog>
 
     <script src="script.js"></script>
 </body>
