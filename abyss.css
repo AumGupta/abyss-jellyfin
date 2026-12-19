@@ -1287,8 +1287,11 @@ div[data-role="controlgroup"] a[data-role="button"] {
     box-shadow: none;
 }
 
+/* Dark text on the light accent pill: Jellyfin's default white text is
+   unreadable on it. */
 .countIndicator {
-    background: rgba(var(--abyss-accent), 0.8);
+    background: rgba(var(--abyss-accent), 0.9);
+    color: #121212;
     box-shadow: none;
     border-radius: 10px !important;
     padding: 4px;
@@ -1297,6 +1300,7 @@ div[data-role="controlgroup"] a[data-role="button"] {
 
 .playedIndicator {
     background: rgb(var(--abyss-accent));
+    color: #121212;
     box-shadow: none;
     border-radius: 10px !important;
     padding: 4px;
