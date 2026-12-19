@@ -2340,6 +2340,121 @@ body:has(#videoOsdPage) .skinHeader .MuiTypography-root.MuiTypography-body1 {
     margin: 4px;
 }
 
+/* TV layout: keep the section tabs on their own row below the header.
+   Pulled up into the header row (negative margin), the wider TV-sized pill
+   covers the page title on the left and the header buttons on the right. */
+.layout-tv .headerTabs.sectionTabs {
+    margin-top: 0 !important;
+}
+
+/* Tighter header so the extra tab row costs less vertical space */
+.layout-tv .headerTop {
+    padding: 1.5em 0 .5em !important;
+}
+
+/* Push tabbed pages below the header + tab row (Jellyfin's default offset
+   assumes the tabs sit inside the header row) */
+.layout-tv .libraryPage.withTabs:not(.noSecondaryNavPage) {
+    padding-top: 9.5em !important;
+}
+
+/* Mobile layout: same issue as TV. Tabs get their own row under the header
+   icons and tabbed pages start below it. The safe-area inset is added because
+   the header grows by it on phones with a notch or status bar overlay. */
+.layout-mobile .headerTabs.sectionTabs {
+    margin-top: 0 !important;
+}
+
+.layout-mobile .headerTop {
+    padding: 1em 0 0 !important;
+}
+
+.layout-mobile .libraryPage.withTabs:not(.noSecondaryNavPage) {
+    padding-top: calc(8.5em + env(safe-area-inset-top)) !important;
+}
+
+/* Mobile header: with large system fonts the page title was hard-clipped by
+   .headerLeft (e.g. "Collezioni" shown as "Cc"). Tighter side spacing gives it
+   room, and an ellipsis replaces the hard cut when it still does not fit.
+   display: block because text-overflow has no effect on a flex container. */
+.layout-mobile .headerLeft,
+.layout-mobile .headerRight {
+    padding: 0 4px;
+}
+
+.layout-mobile .headerLeft {
+    min-width: 0;
+}
+
+.layout-mobile .headerLeft .headerButton,
+.layout-mobile .headerRight .headerButton {
+    margin: 0 1px;
+}
+
+.layout-mobile .pageTitle {
+    display: block;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* Mobile tab bar: compact tabs so more fit, and fade the edges where more
+   tabs are hidden. The fades follow the scroll position through a
+   scroll-driven animation: right fade at the start, both in the middle, left
+   fade at the end, none when every tab fits (the timeline is then inactive and
+   the registered properties keep their 0px initial value). Browsers without
+   scroll-driven animations simply get no fade. */
+@property --abyss-tabs-fade-l {
+    syntax: '<length>';
+    inherits: false;
+    initial-value: 0px;
+}
+
+@property --abyss-tabs-fade-r {
+    syntax: '<length>';
+    inherits: false;
+    initial-value: 0px;
+}
+
+@keyframes abyss-tabs-fade {
+    0% {
+        --abyss-tabs-fade-l: 0px;
+        --abyss-tabs-fade-r: 2.5em;
+    }
+
+    10% {
+        --abyss-tabs-fade-l: 2.5em;
+    }
+
+    90% {
+        --abyss-tabs-fade-r: 2.5em;
+    }
+
+    100% {
+        --abyss-tabs-fade-l: 2.5em;
+        --abyss-tabs-fade-r: 0px;
+    }
+}
+
+.layout-mobile .headerTabs.sectionTabs {
+    font-size: 100%;
+}
+
+.layout-mobile .emby-tabs-slider .emby-tab-button {
+    padding: 0.4em 0.9em;
+    margin: 0 1px;
+}
+
+@supports (animation-timeline: scroll()) {
+    .layout-mobile .emby-tabs-slider {
+        animation: abyss-tabs-fade linear both;
+        animation-timeline: scroll(self inline);
+        -webkit-mask-image: linear-gradient(to right, transparent, #000 var(--abyss-tabs-fade-l), #000 calc(100% - var(--abyss-tabs-fade-r)), transparent);
+        mask-image: linear-gradient(to right, transparent, #000 var(--abyss-tabs-fade-l), #000 calc(100% - var(--abyss-tabs-fade-r)), transparent);
+    }
+}
+
 .layout-tv .sliderMarker {
     height: 24px !important;
 }
