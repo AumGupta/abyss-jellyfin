@@ -28,6 +28,7 @@
   --bar-h: 60px;
   --ruler-h: 52px;
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --pen: cubic-bezier(0.65, 0, 0.35, 1);
   color-scheme: dark;
 }
 
@@ -155,7 +156,6 @@ figcaption,
    animates, so the anchor switch itself is instant. */
 .text-btn,
 .bar-nav a,
-.bar-support,
 .link-list a {
   background: linear-gradient(currentColor, currentColor) 100% 100% / 0 1px no-repeat;
   transition: background-size 0.45s var(--ease);
@@ -163,11 +163,73 @@ figcaption,
 
 .text-btn:hover,
 .bar-nav a:hover,
-.bar-support:hover,
 .bar-nav a[aria-current],
 .link-list a:hover {
   background-position: 0 100%;
   background-size: 100% 1px;
+}
+
+/* ENTRY LOADER: logo and percentage centred; the logo then flies to the top bar */
+.loader {
+  display: none;
+}
+
+.is-loading .loader,
+.loader.is-leaving {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  display: grid;
+  place-items: center;
+  background: rgba(0, 0, 0, 1);
+  transition: background-color 0.7s var(--ease) 0.25s;
+}
+
+.loader.is-leaving {
+  background: rgba(0, 0, 0, 0);
+  pointer-events: none;
+}
+
+.loader-row {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  color: #fff;
+}
+
+.loader-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 13px;
+  font-family: var(--sans);
+  font-size: 30px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  transform-origin: 0 0;
+  will-change: transform;
+}
+
+.loader-mark img {
+  width: 36px;
+  height: 36px;
+  filter: brightness(0) invert(1);
+}
+
+.loader-pct {
+  font-family: var(--mono);
+  font-size: 13px;
+  letter-spacing: 0.02em;
+  font-variant-numeric: tabular-nums;
+  transition: opacity 0.3s ease;
+}
+
+.loader.is-leaving .loader-pct {
+  opacity: 0;
+}
+
+.is-loading .bar-logo,
+.is-handing-off .bar-logo {
+  opacity: 0;
 }
 
 /* Black gradient under the top bar (the bar itself blends, so the shade is separate) */
@@ -188,8 +250,7 @@ figcaption,
   inset: 0 0 auto 0;
   z-index: 100;
   height: var(--bar-h);
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  display: flex;
   align-items: center;
   padding: 0 var(--pad);
   color: #fff;
@@ -215,25 +276,48 @@ figcaption,
 }
 
 .bar-nav {
-  display: contents;
+  display: flex;
+  gap: clamp(28px, 3.6vw, 64px);
+  margin-left: auto;
 }
 
 .bar-nav a {
-  justify-self: start;
+  position: relative;
   padding-bottom: 3px;
+}
+
+/* Square brackets mark the section you are on (not a hover effect) */
+.bar-nav a::before,
+.bar-nav a::after {
+  position: absolute;
+  top: 0;
+  opacity: 0;
+  transition: opacity 0.35s var(--ease), transform 0.45s var(--ease);
+}
+
+.bar-nav a::before {
+  content: "[";
+  right: 100%;
+  margin-right: 0.5em;
+  transform: translateX(6px);
+}
+
+.bar-nav a::after {
+  content: "]";
+  left: 100%;
+  margin-left: 0.5em;
+  transform: translateX(-6px);
+}
+
+.bar-nav a[aria-current]::before,
+.bar-nav a[aria-current]::after {
+  opacity: 1;
+  transform: none;
 }
 
 .menu-toggle,
 .menu-panel {
   display: none;
-}
-
-.bar-support {
-  position: absolute;
-  top: 50%;
-  right: calc(var(--pad) + 7ch);
-  transform: translateY(-50%);
-  padding: 3px 0;
 }
 
 .bar-percent {
@@ -242,6 +326,40 @@ figcaption,
   right: var(--pad);
   transform: translateY(-50%);
   font-variant-numeric: tabular-nums;
+}
+
+/* On wide screens it sits on the same row as the version on the first
+   screen, against the right edge, and stays there on every screen.
+   script.js measures the row into --pct-top and --pct-size. */
+.is-horizontal .bar-percent {
+  top: var(--pct-top, 50%);
+  font-size: var(--pct-size, inherit);
+  transition: opacity 0.25s ease;
+}
+
+/* At the very end the percentage hands its spot to [ Back to start ]
+   (script.js moves that button into the bar on wide screens) */
+.bar #scroll-top {
+  position: absolute;
+  top: var(--pct-top, 50%);
+  right: var(--pad);
+  transform: translateY(-50%);
+  font-size: var(--pct-size, inherit);
+  color: #fff;
+  white-space: nowrap;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.25s ease, visibility 0s linear 0.25s;
+}
+
+.is-end .bar #scroll-top {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.25s ease;
+}
+
+.is-horizontal.is-end .bar-percent {
+  opacity: 0;
 }
 
 /* ---------------------------------------------------------------
@@ -313,11 +431,13 @@ figcaption,
 .hero-video {
   overflow: hidden;
   opacity: 0;
-  transition: opacity 1.2s var(--ease);
+  /* hides at once, so no YouTube screen shows while it fades */
+  transition: opacity 0.1s linear;
 }
 
 .panel-hero.video-on .hero-video {
   opacity: 1;
+  transition: opacity 1.2s var(--ease);
 }
 
 /* Cover-fit a 16:9 iframe and crop YouTube's edges */
@@ -327,15 +447,19 @@ figcaption,
   left: 50%;
   width: max(100%, calc(100svh * 16 / 9));
   height: max(100%, calc(100vw * 9 / 16));
-  transform: translate(-50%, -50%) scale(1.18);
+  transform: translate(-50%, -50%);
   border: 0;
   pointer-events: none;
 }
 
 /* Black gradient that rises behind the meta row once scrolling starts */
+/* The dark gradient belongs to the screen (the hero panel), not the video
+   pane, so it rises across the full width while the pane grows under it */
 .hero-shade {
   position: absolute;
   inset: 0;
+  z-index: -1;
+  pointer-events: none;
   background: linear-gradient(to top, #000 0%, rgba(0, 0, 0, 0.82) 18%, rgba(0, 0, 0, 0.45) 48%, rgba(0, 0, 0, 0) 100%);
   transform-origin: 50% 100%;
   transform: scaleY(0);
@@ -389,8 +513,6 @@ figcaption,
   opacity: 1;
 }
 
-
-
 .hero-title-block {
   grid-column: 1 / -1;
   align-self: center;
@@ -415,6 +537,58 @@ figcaption,
   letter-spacing: -0.02em;
 }
 
+/* Hand-drawn circle around "only": drawn once the loader has gone.
+   Hovering the word redraws it. */
+.only {
+  position: relative;
+  display: inline-block;
+  margin: 0 0.22em;
+}
+
+.only-circle {
+  position: absolute;
+  left: -16%;
+  top: -24%;
+  width: 132%;
+  height: 152%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.only-circle path {
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+  filter: url(#sketch);
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+
+.only-circle path {
+  stroke-width: 2.4;
+}
+
+.is-ready .only-circle path {
+  animation: ink 1.35s var(--pen) 0.45s forwards;
+}
+
+.is-ready .only.redraw .only-circle path {
+  animation: ink-again 1.1s var(--pen) forwards;
+}
+
+/* Pen strokes: slow start, quick middle, slow finish, like a hand */
+@keyframes ink {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+
+/* Same motion under a second name, so swapping names restarts it */
+@keyframes ink-again {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+
 .hero-actions {
   display: flex;
   flex-wrap: wrap;
@@ -428,13 +602,11 @@ figcaption,
   will-change: transform;
 }
 
-
-
 .hero-meta {
   grid-column: 1 / -1;
   grid-row: 2;
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(4, 1fr);
   gap: 18px 0;
   padding-top: 32px;
   will-change: transform;
@@ -449,6 +621,17 @@ figcaption,
 
 .hero-meta dt {
   opacity: 0.6;
+}
+
+.hero-meta .lc {
+  text-transform: none;
+  white-space: nowrap;
+}
+
+@media (min-width: 1280px) {
+  .is-horizontal .hero-meta dd {
+    white-space: nowrap;
+  }
 }
 
 .plain-list {
@@ -468,6 +651,48 @@ figcaption,
   line-height: 0.98;
   letter-spacing: -0.04em;
   text-transform: uppercase;
+}
+
+/* A hand-drawn Jellyfin logo, drawn in when the screen is reached */
+.sketch-logo {
+  display: block;
+  width: min(260px, 60vw);
+  height: auto;
+  overflow: visible;
+  transform: rotate(-6deg);
+}
+
+.sketch-logo path {
+  fill: none;
+  stroke: var(--text);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: url(#sketch);
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+
+.sketch-logo.is-drawn path {
+  animation: ink 1.5s var(--pen) forwards;
+}
+
+.sketch-logo.is-drawn path:nth-child(2) {
+  animation-duration: 1.1s;
+  animation-delay: 0.9s;
+}
+
+.sketch-logo.no-draw path {
+  stroke-dashoffset: 0;
+}
+
+.is-horizontal .sketch-logo {
+  grid-column: 2;
+  grid-row: 2;
+  align-self: center;
+  justify-self: start;
+  width: 61.8%;
+  max-height: 100%;
 }
 
 .intro-aside {
@@ -494,29 +719,32 @@ figcaption,
   filter: url(#sketch);
   stroke-dasharray: 1;
   stroke-dashoffset: 1;
-  transition: stroke-dashoffset 1.1s var(--ease);
 }
 
 .scribble-underline path {
   stroke-width: 1.6;
 }
 
-.scribble-underline path:nth-child(2) {
-  opacity: 0.55;
-  transition-delay: 0.35s;
-}
+/* Strokes follow one another, like a pen lifting and landing again */
+.sketch path:nth-child(1) { --delay: 0.05s; }
+.sketch path:nth-child(2) { --delay: 0.4s; }
+.sketch path:nth-child(3) { --delay: 0.7s; }
+.sketch path:nth-child(4) { --delay: 0.9s; }
+.sketch path:nth-child(5) { --delay: 1.05s; }
 
 .is-drawn .scribble-underline path,
-.is-drawn .sketch path,
+.is-drawn .sketch path {
+  animation: ink 0.95s var(--pen) var(--delay, 0s) forwards;
+}
+
+.is-drawn.redraw .sketch path {
+  animation-name: ink-again;
+}
+
 .no-draw .scribble-underline path,
 .no-draw .sketch path {
   stroke-dashoffset: 0;
 }
-
-.sketch path:nth-child(2) { transition-delay: 0.25s; }
-.sketch path:nth-child(3) { transition-delay: 0.5s; }
-.sketch path:nth-child(4) { transition-delay: 0.7s; }
-.sketch path:nth-child(5) { transition-delay: 0.85s; }
 
 .features-list {
   display: grid;
@@ -530,19 +758,30 @@ figcaption,
 }
 
 .sketch {
+  --tilt: -4deg;
+  --nudge: 0px;
   display: block;
   width: 92px;
   height: 92px;
   margin: 0 0 6px -6px;
   overflow: visible;
-  transform: rotate(-4deg);
+  opacity: 0;
+  transform: translateX(var(--nudge)) rotate(calc(var(--tilt) - 8deg)) scale(0.88);
+  transition: opacity 0.5s ease, transform 0.9s var(--ease);
 }
 
-.feature:nth-child(2) .sketch { transform: rotate(3deg) translateX(10px); }
-.feature:nth-child(3) .sketch { transform: rotate(-2deg); }
-.feature:nth-child(4) .sketch { transform: rotate(5deg) translateX(4px); }
-.feature:nth-child(5) .sketch { transform: rotate(-6deg) translateX(8px); }
-.feature:nth-child(6) .sketch { transform: rotate(2deg); }
+/* Each sketch settles into its own slight tilt as it is drawn */
+.is-drawn .sketch,
+.no-draw .sketch {
+  opacity: 1;
+  transform: translateX(var(--nudge)) rotate(var(--tilt));
+}
+
+.feature:nth-child(2) .sketch { --tilt: 3deg; --nudge: 10px; }
+.feature:nth-child(3) .sketch { --tilt: -2deg; }
+.feature:nth-child(4) .sketch { --tilt: 5deg; --nudge: 4px; }
+.feature:nth-child(5) .sketch { --tilt: -6deg; --nudge: 8px; }
+.feature:nth-child(6) .sketch { --tilt: 2deg; }
 
 .feature h3 {
   font-size: 1.15rem;
@@ -585,16 +824,35 @@ figcaption,
   position: relative;
 }
 
-/* Caption: an inverting tag, the text cut out of it so the image shows through */
-figcaption {
+/* Caption: a softly inverting tag, the bold text cut out of it */
+.shot figcaption {
   position: absolute;
   left: 10px;
   bottom: 10px;
   padding: 4px 8px;
-  background: #fff;
   color: #000;
-  mix-blend-mode: difference;
+  font-weight: 700;
   pointer-events: none;
+}
+
+/* The tag behind it inverts the screen (near white over the dark UI);
+   the text sits on top in solid black. Neither may form its own layer,
+   or the tag would have nothing to invert. */
+.shot figcaption::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.9);
+  mix-blend-mode: difference;
+}
+
+.shot figcaption span {
+  position: relative;
+}
+
+/* The hovered screen sits above its neighbours so its chasing caption does too */
+.shot.is-chasing {
+  z-index: 3;
 }
 
 /* CUSTOMISE */
@@ -616,82 +874,163 @@ figcaption {
 .swatches {
   display: flex;
   flex-wrap: wrap;
-  gap: 18px;
 }
 
 .swatch {
-  display: flex;
-  flex-direction: column;
+  position: relative;
+  display: inline-flex;
   align-items: center;
-  gap: 8px;
+  justify-content: center;
+  flex: 1 1 0;
+  min-width: 38px;
+  height: 38px;
+  background: rgb(var(--c));
+}
+
+/* The name hides inside the square; on hover it opens into a strip, the
+   letters a darker tone of the same colour */
+.swatch-name {
+  max-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
   font-family: var(--mono);
   font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--dim);
+  color: rgba(0, 0, 0, 0.5);
+  transition: max-width 0.45s var(--ease), padding 0.45s var(--ease);
 }
 
-.swatch::before {
-  content: "";
-  width: 30px;
-  height: 30px;
-  border-radius: 50%;
-  background: rgb(var(--c));
-  box-shadow: 0 0 0 1px var(--line);
-  transition: box-shadow 0.25s var(--ease), transform 0.25s var(--ease);
+.swatch.active .swatch-name {
+  max-width: 12ch;
+  padding: 0 12px;
 }
 
-.swatch:hover::before {
-  transform: scale(1.08);
-}
-
-.swatch.active {
-  color: var(--text);
-}
-
-.swatch.active::before {
-  box-shadow: 0 0 0 2px #000, 0 0 0 3px rgb(var(--c));
-}
-
+/* Radius slider as a ruler, as tall as the colour swatches: a full-height
+   bar at each preset, five thin top-aligned ticks between presets (the
+   middle one a little longer), and a wider full-height thumb. Everything
+   right of the thumb is dimmed. Each mark sits in a tile as wide as the
+   thumb, so a fraction of the background's travel puts it exactly where
+   the thumb's centre lands for that value. */
 .radius-slider {
+  --thumb: 14px;
+  --tick-short: 52%;
+  --tick-long: 64%;
+  --stop-mark: linear-gradient(to right, transparent 4px, var(--text) 4px 10px, transparent 10px);
+  --tick-mark: linear-gradient(to right, transparent 6px, var(--text) 6px 8px, transparent 8px);
+  --fill-at: calc(var(--thumb) / 2 + (100% - var(--thumb)) * var(--f, 0.5));
   -webkit-appearance: none;
   appearance: none;
   width: 100%;
-  max-width: 340px;
-  height: 2px;
-  background: linear-gradient(to right, var(--fg) var(--fill, 50%), var(--line) var(--fill, 50%));
+  height: 38px;
+  background:
+    linear-gradient(to right, transparent var(--fill-at), rgba(0, 0, 0, 0.74) var(--fill-at)) 0 0 / 100% 100%,
+    var(--stop-mark) 0% 0 / var(--thumb) 100%,
+    var(--stop-mark) 16.6667% 0 / var(--thumb) 100%,
+    var(--stop-mark) 33.3333% 0 / var(--thumb) 100%,
+    var(--stop-mark) 50% 0 / var(--thumb) 100%,
+    var(--stop-mark) 66.6667% 0 / var(--thumb) 100%,
+    var(--stop-mark) 83.3333% 0 / var(--thumb) 100%,
+    var(--stop-mark) 100% 0 / var(--thumb) 100%,
+    var(--tick-mark) 2.7778% 0 / var(--thumb) var(--tick-short),
+    var(--tick-mark) 5.5556% 0 / var(--thumb) var(--tick-short),
+    var(--tick-mark) 8.3333% 0 / var(--thumb) var(--tick-long),
+    var(--tick-mark) 11.1111% 0 / var(--thumb) var(--tick-short),
+    var(--tick-mark) 13.8889% 0 / var(--thumb) var(--tick-short),
+    var(--tick-mark) 19.4444% 0 / var(--thumb) var(--tick-short),
+    var(--tick-mark) 22.2222% 0 / var(--thumb) var(--tick-short),
+    var(--tick-mark) 25% 0 / var(--thumb) var(--tick-long),
+    var(--tick-mark) 27.7778% 0 / var(--thumb) var(--tick-short),
+    var(--tick-mark) 30.5556% 0 / var(--thumb) var(--tick-short),
+    var(--tick-mark) 36.1111% 0 / var(--thumb) var(--tick-short),
+    var(--tick-mark) 38.8889% 0 / var(--thumb) var(--tick-short),
+    var(--tick-mark) 41.6667% 0 / var(--thumb) var(--tick-long),
+    var(--tick-mark) 44.4444% 0 / var(--thumb) var(--tick-short),
+    var(--tick-mark) 47.2222% 0 / var(--thumb) var(--tick-short),
+    var(--tick-mark) 52.7778% 0 / var(--thumb) var(--tick-short),
+    var(--tick-mark) 55.5556% 0 / var(--thumb) var(--tick-short),
+    var(--tick-mark) 58.3333% 0 / var(--thumb) var(--tick-long),
+    var(--tick-mark) 61.1111% 0 / var(--thumb) var(--tick-short),
+    var(--tick-mark) 63.8889% 0 / var(--thumb) var(--tick-short),
+    var(--tick-mark) 69.4444% 0 / var(--thumb) var(--tick-short),
+    var(--tick-mark) 72.2222% 0 / var(--thumb) var(--tick-short),
+    var(--tick-mark) 75% 0 / var(--thumb) var(--tick-long),
+    var(--tick-mark) 77.7778% 0 / var(--thumb) var(--tick-short),
+    var(--tick-mark) 80.5556% 0 / var(--thumb) var(--tick-short),
+    var(--tick-mark) 86.1111% 0 / var(--thumb) var(--tick-short),
+    var(--tick-mark) 88.8889% 0 / var(--thumb) var(--tick-short),
+    var(--tick-mark) 91.6667% 0 / var(--thumb) var(--tick-long),
+    var(--tick-mark) 94.4444% 0 / var(--thumb) var(--tick-short),
+    var(--tick-mark) 97.2222% 0 / var(--thumb) var(--tick-short),
+    #000;
+  background-repeat: no-repeat;
   outline-offset: 8px;
-  cursor: pointer;
+  cursor: grab;
+  touch-action: none;
+}
+
+.radius-slider.is-grabbing {
+  cursor: grabbing;
 }
 
 .radius-slider::-webkit-slider-thumb {
   -webkit-appearance: none;
-  width: 14px;
-  height: 14px;
-  border-radius: 50%;
-  background: var(--fg);
+  width: var(--thumb);
+  height: 38px;
+  border-radius: 0;
+  background: var(--text);
+  box-shadow: 0 0 0 3px #000;
 }
 
 .radius-slider::-moz-range-thumb {
-  width: 14px;
-  height: 14px;
+  width: var(--thumb);
+  height: 38px;
   border: 0;
-  border-radius: 50%;
-  background: var(--fg);
+  border-radius: 0;
+  background: var(--text);
+  box-shadow: 0 0 0 3px #000;
 }
 
+.radius-slider::-moz-range-track {
+  background: transparent;
+}
+
+/* Each number is as wide as the thumb, so it sits right under its bar */
 .radius-stops {
   display: flex;
   justify-content: space-between;
-  max-width: 340px;
-  margin-top: 10px;
+  margin-top: -8px;
 }
 
 .radius-stops button {
-  min-width: 24px;
+  width: 14px;
+  min-width: 0;
   padding: 4px 0;
   font-family: var(--mono);
   font-size: 11px;
+  text-align: center;
   color: var(--faint);
+}
+
+/* Small in-between numbers inside the ruler, bottom aligned under the
+   longer middle tick of each gap, like the half marks on a real ruler */
+.radius-scale {
+  position: relative;
+  height: 0;
+  pointer-events: none;
+  margin-top: -6px;
+}
+
+.radius-scale span {
+  position: absolute;
+  bottom: 1px;
+  left: calc(7px + (100% - 14px) * var(--p));
+  transform: translateX(-50%);
+  font-family: var(--mono);
+  font-size: 9px;
+  line-height: 1;
+  color: black;
 }
 
 .radius-stops button:hover,
@@ -716,6 +1055,22 @@ figcaption {
   border-radius: 4px;
   background: #070707;
   min-width: 0;
+}
+
+.code-block {
+  position: relative;
+}
+
+.code-block .copy-btn {
+  position: relative;
+  z-index: 2;
+  will-change: transform;
+}
+
+/* A solid backing keeps it readable while it floats over the code */
+.code-block.is-chasing .copy-btn {
+  background: #070707;
+  box-shadow: 0 0 0 6px #070707;
 }
 
 .code-header {
@@ -755,7 +1110,13 @@ figcaption {
 
 .tk-str,
 .tk-val {
-  color: var(--fg);
+  color: var(--text);
+}
+
+/* The two colour values follow the swatch you pick */
+.accent-val,
+.accent-channel-val {
+  color: rgb(var(--accent));
   transition: color 0.4s var(--ease);
 }
 
@@ -763,98 +1124,195 @@ figcaption {
   color: var(--faint);
 }
 
-.sample {
+/* The accent and radius picked here are set on this panel by script.js and
+   only used by the colour values in the code and by the preview below. */
+
+/* CUSTOMISE PREVIEW: a generic mock in Abyss' own type and shapes, framed
+   so it reads as a preview, not part of this page */
+.mock {
+  margin: 0;
+  padding: 14px;
+  border: 1px solid var(--line);
+  background: radial-gradient(120% 80% at 80% 0%, rgba(255, 255, 255, 0.05), transparent 60%), #0a0a0b;
+}
+
+.mock .mock-label {
+  margin-bottom: 12px;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+
+.mock-app {
+  padding: 14px;
+  border-radius: 0; /* the app screen itself stays square */
+  background: linear-gradient(160deg, #1a2030, #0c0e13 62%);
+  box-shadow: 0 30px 60px -24px rgba(0, 0, 0, 0.95), 0 0 0 1px rgba(255, 255, 255, 0.06);
+  font-family: "Google Sans", system-ui, sans-serif;
+  color: #f5f5f7;
+  transition: border-radius 0.3s var(--ease);
+}
+
+.mock-top {
   display: flex;
-  align-items: flex-end;
-  gap: 24px;
-  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
 }
 
-.sample-card {
-  position: relative;
-  width: 220px;
-  aspect-ratio: 16 / 9;
-  overflow: hidden;
-  border-radius: var(--radius);
-  background: url("assets/images/movies-1.webp") center / cover, #111;
-  transition: border-radius 0.3s var(--ease);
-}
-
-.sample-play {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  display: grid;
-  place-items: center;
-  width: 38px;
-  height: 38px;
-  border-radius: min(var(--radius), 19px);
-  background: rgba(0, 0, 0, 0.55);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  color: var(--fg);
-  transform: translate(-50%, -50%);
-  transition: border-radius 0.3s var(--ease);
-}
-
-.sample-bar {
-  position: absolute;
-  inset: auto 0 0 0;
-  height: 3px;
+.mock-logo,
+.mock-avatar {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
   background: rgba(255, 255, 255, 0.18);
 }
 
-.sample-progress {
-  display: block;
-  width: 38%;
-  height: 100%;
-  background: var(--fg);
+.mock-logo {
+  border-radius: calc(var(--radius) / 2);
 }
 
-.sample-tabs {
+.mock-tabs {
   display: flex;
   gap: 2px;
   padding: 3px;
-  border-radius: calc(var(--radius) + 3px);
+  border-radius: 999px;
   background: rgba(255, 255, 255, 0.08);
-  font-size: 13px;
-  transition: border-radius 0.3s var(--ease);
+  font-size: 11px;
 }
 
-.sample-tab {
-  padding: 6px 14px;
-  border-radius: var(--radius);
-  color: var(--dim);
-  transition: border-radius 0.3s var(--ease);
+.mock-tabs span {
+  padding: 4px 11px;
+  border-radius: 999px;
+  color: rgba(245, 245, 247, 0.6);
 }
 
-.sample-tab.is-active {
-  background: var(--fg);
+.mock-tabs .is-on {
+  background: rgb(var(--accent));
   color: #121212;
   font-weight: 500;
 }
 
-.var-table {
-  border-collapse: collapse;
-  font-size: 14px;
+.mock-hero {
+  position: relative;
+  display: grid;
+  align-content: end;
+  justify-items: start;
+  gap: 5px;
+  min-height: 150px;
+  padding: 16px;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background:
+    radial-gradient(circle at 78% 28%, rgba(120, 160, 255, 0.55), transparent 52%),
+    radial-gradient(circle at 18% 95%, rgba(255, 140, 90, 0.35), transparent 50%),
+    #161a22;
+  box-shadow: 0 18px 36px -18px rgba(0, 0, 0, 0.9);
 }
 
-.var-table th,
-.var-table td {
-  padding: 8px 20px 8px 0;
-  border-top: 1px solid var(--line);
-  text-align: left;
-  font-weight: 400;
-  vertical-align: top;
+.mock-kicker {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: rgba(245, 245, 247, 0.65);
 }
 
-.var-table th {
-  white-space: nowrap;
-  font-size: 13px;
+.mock-title {
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
 }
 
-.var-table td {
-  color: var(--dim);
+.mock-meta {
+  display: flex;
+  gap: 6px;
+  font-size: 10px;
+}
+
+.mock-meta span {
+  padding: 2px 7px;
+  border-radius: calc(var(--radius) / 2);
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.mock-play {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
+  padding: 6px 12px;
+  border-radius: var(--radius);
+  background: rgb(var(--accent));
+  color: #121212;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.mock-progress {
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 3px;
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.mock-progress span {
+  display: block;
+  width: 38%;
+  height: 100%;
+  background: rgb(var(--accent));
+}
+
+.mock-row-title {
+  display: block;
+  margin: 14px 0 8px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.mock-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+.mock-card {
+  position: relative;
+  aspect-ratio: 2 / 3;
+  overflow: hidden;
+  border-radius: var(--radius);
+  box-shadow: 0 12px 22px -10px rgba(0, 0, 0, 0.9);
+}
+
+.mock-card.c1 { background: linear-gradient(170deg, #3b4a6b, #141a26); }
+.mock-card.c2 { background: linear-gradient(170deg, #6b4a3b, #22160f); }
+.mock-card.c3 { background: linear-gradient(170deg, #3b6b5d, #0f221c); }
+.mock-card.c4 { background: linear-gradient(170deg, #5a3b6b, #1a0f22); }
+
+.mock-bar {
+  position: absolute;
+  inset: auto 6px 6px 6px;
+  height: 3px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.mock-bar span {
+  display: block;
+  height: 100%;
+  border-radius: 3px;
+  background: rgb(var(--accent));
+}
+
+.mock-pill {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  padding: 1px 6px;
+  border-radius: calc(var(--radius) / 2);
+  background: rgb(55, 55, 55);
+  font-size: 10px;
 }
 
 /* INSTALL (last panel) */
@@ -867,14 +1325,12 @@ figcaption {
   display: flex;
   flex-direction: column;
   margin-top: 32px;
-  max-width: 34rem;
   border-top: 1px solid var(--line);
 }
 
 .os-card {
   display: flex;
-  justify-content: space-between;
-  align-items: baseline;
+  align-items: center;
   padding: 12px 0;
   border-bottom: 1px solid var(--line);
   text-align: left;
@@ -886,12 +1342,59 @@ figcaption {
   color: var(--dim);
 }
 
+.os-card {
+  position: relative;
+}
+
+.os-card::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 1px;
+  background: var(--text);
+  transform: scaleX(0);
+  transform-origin: 100% 50%;
+  transition: transform 0.55s var(--ease);
+}
+
+.os-card:hover::after,
+.os-card:focus-visible::after {
+  transform: scaleX(1);
+  transform-origin: 0 50%;
+}
+
 .os-card.active {
   color: var(--text);
-  padding-left: 14px;
+}
+
+.os-icon {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 0;
+  height: 1.15em;
+  margin-right: 0;
+  overflow: hidden;
+  background: #fff;
+  font-size: clamp(1.5rem, 2.2vw, 2.2rem);
+  transition: width 0.45s var(--ease), margin 0.45s var(--ease);
+}
+
+.os-icon svg {
+  width: 0.62em;
+  height: 0.62em;
+  fill: #000;
+}
+
+.os-card.active .os-icon {
+  width: 1.15em;
+  margin-right: 0.4em;
 }
 
 .os-name {
+  margin-right: auto;
   font-size: clamp(1.5rem, 2.2vw, 2.2rem);
   font-weight: 500;
   letter-spacing: -0.03em;
@@ -924,11 +1427,23 @@ figcaption {
   transform: scale(0.98);
 }
 
-.install-note {
-  margin-top: 14px;
-  font-family: var(--mono);
-  font-size: 12px;
-  color: var(--dim);
+/* What to do with the file sits on the left, the button on the right */
+/* One rectangle split on the golden ratio: note 1, button 1.618 */
+.install-action {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.618fr);
+  align-items: center;
+  gap: 24px;
+  margin-top: 26px;
+}
+
+.install-action .download-btn {
+  justify-content: space-between;
+  margin-top: 0;
+}
+
+.install-note.panel-desc {
+  margin-top: 0;
   min-height: 1.4em;
 }
 
@@ -940,13 +1455,45 @@ figcaption {
 }
 
 .install-details {
+  position: relative;
   border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
 }
 
+/* On hover the bottom divider itself draws in white, left to right; opening
+   slides that same line down to reveal the answer (script.js animates it) */
+.install-details::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 1px;
+  background: var(--text);
+  transform: scaleX(0);
+  transform-origin: 100% 50%;
+  transition: transform 0.5s var(--ease);
+}
+
+/* Hover, or keyboard focus only: a mouse click leaves focus on the
+   summary, and that must not keep the line lit */
+.install-details:hover::after,
+.install-details:has(summary:focus-visible)::after {
+  transform: scaleX(1);
+  transform-origin: 0 50%;
+}
+
+.install-details-body {
+  overflow: hidden;
+}
+
+/* Same space above and below the text; on hover a line draws in over the
+   bottom divider and the marker opens up */
 .install-details summary {
   display: flex;
   justify-content: space-between;
-  padding: 14px 0;
+  align-items: center;
+  padding: 18px 0;
   cursor: pointer;
   list-style: none;
   font-family: var(--mono);
@@ -961,10 +1508,18 @@ figcaption {
 .install-details summary::after {
   content: "[+]";
   color: var(--dim);
+  letter-spacing: 0;
+  transition: letter-spacing 0.35s var(--ease), color 0.35s var(--ease);
 }
 
 .install-details[open] summary::after {
   content: "[-]";
+}
+
+.install-details summary:hover::after,
+.install-details summary:focus-visible::after {
+  color: var(--text);
+  letter-spacing: 0.35em;
 }
 
 .install-details-body {
@@ -1008,8 +1563,6 @@ figcaption {
   justify-content: space-between;
   align-items: center;
   gap: 16px;
-  padding-top: 16px;
-  border-top: 1px solid var(--line);
   font-size: 14px;
   color: var(--dim);
 }
@@ -1077,16 +1630,72 @@ figcaption {
   color: var(--dim);
 }
 
+.support {
+  padding-bottom: 18px;
+}
+
 .support-links {
+  position: relative;
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
-  margin-top: 16px;
+  width: fit-content;
+  margin-top: 30px;
+}
+
+/* One big tilted heart, drawn on hover, that passes behind the buttons
+   (they are solid, so they hide the line where it crosses them). */
+.weave {
+  position: absolute;
+  right: -78px;
+  top: -112px;
+  width: 250px;
+  height: 236px;
+  overflow: visible;
+  pointer-events: none;
+  transform: rotate(-12deg);
+  opacity: 0;
+  /* stays visible until the line has fully undrawn, then hides its pen dot */
+  transition: opacity 0s linear 1.4s;
+}
+
+.support:hover .weave,
+.support:focus-within .weave {
+  opacity: 1;
+  transition: none;
+}
+
+.weave {
+  z-index: 0;
+}
+
+.weave path {
+  fill: none;
+  stroke: #ff3b5c;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: url(#sketch);
+  /* The gap is longer than the path and the hidden offset overshoots it,
+     so no zero-length dash (a round-capped dot) is left at either end */
+  stroke-dasharray: 1 1.2;
+  stroke-dashoffset: 1.05;
+  /* leaving undraws the heart: the same stroke, run backwards */
+  transition: stroke-dashoffset 1.4s var(--pen);
+}
+
+.support:hover .weave path,
+.support:focus-within .weave path {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 1.4s var(--pen);
 }
 
 .support-links a {
+  position: relative;
+  z-index: 1;
   padding: 11px 16px;
   border: 1px solid var(--faint);
+  background: #000;
   font-size: 15px;
   transition: background-color 0.3s var(--ease), color 0.3s var(--ease), border-color 0.3s var(--ease);
 }
@@ -1118,26 +1727,138 @@ figcaption {
 }
 
 .video-dialog::backdrop {
-  background: #000;
+  /* clear, so the page shows around the player while it expands */
+  background: transparent;
 }
 
-.video-close {
+.video-close,
+.video-youtube {
   position: absolute;
   top: 16px;
   right: var(--pad);
 }
 
-.video-dialog-frame {
-  width: 100%;
-  height: 100%;
-  display: grid;
-  place-items: center;
+.video-youtube {
+  right: auto;
+  left: var(--pad);
 }
 
+.video-stage {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  gap: 14px;
+  height: 100%;
+}
+
+.video-stage:fullscreen {
+  padding: 0 var(--pad) 20px;
+  background: #000;
+}
+
+/* Edge to edge: the player fills the whole width between the close
+   button and the controls (YouTube letterboxes inside it as needed) */
+.video-dialog-frame {
+  position: relative;
+  display: grid;
+  min-height: 0;
+  margin: 0 calc(-1 * var(--pad));
+  cursor: pointer;
+  /* The still frame from the home screen until the video shows */
+  background: url("assets/images/1.webp") center / contain no-repeat;
+  transform-origin: 0 0;
+}
+
+/* The player never takes the pointer, so YouTube's hover title and buttons
+   never appear; it is shown only while it plays (script.js), so its start
+   title, pause card and end screen stay hidden behind a plain black frame. */
 .video-dialog-frame iframe {
-  width: min(100%, calc((100vh - var(--bar-h) - 40px) * 16 / 9));
-  aspect-ratio: 16 / 9;
+  width: 100%;
+  height: 100%;
   border: 0;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.video-dialog-frame.is-live iframe {
+  opacity: 1;
+  transition: opacity 0.5s var(--ease);
+}
+
+.video-dialog-frame::after {
+  text-shadow: 0 0 12px #000, 0 0 2px #000;
+  content: attr(data-state);
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-family: var(--mono);
+  font-size: 12px;
+  text-transform: uppercase;
+  color: var(--dim);
+  pointer-events: none;
+}
+
+.video-dialog-frame.is-live::after {
+  content: none;
+}
+
+/* Our own controls, below the video (never over YouTube's player) */
+.player-bar {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  width: 100%;
+  font-family: var(--mono);
+  font-size: 12px;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+}
+
+.player-time {
+  color: var(--dim);
+}
+
+/* A run of fine ticks, as tall as the labels beside it; played ticks turn white */
+.player-track {
+  --ticks: repeating-linear-gradient(to right, currentColor 0 2px, transparent 2px 5px);
+  position: relative;
+  flex: 1;
+  height: 22px;
+  cursor: pointer;
+  touch-action: none;
+}
+
+.player-track::before,
+.player-fill {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  height: 1.05em;
+  transform: translateY(-50%);
+  background: var(--ticks);
+}
+
+.player-track::before {
+  right: 0;
+  color: rgba(245, 245, 247, 0.22);
+}
+
+.player-fill {
+  width: 0;
+  color: #fff;
+}
+
+@media (max-width: 768px) {
+  .player-bar {
+    flex-wrap: wrap;
+    gap: 10px 18px;
+  }
+
+  .player-track {
+    order: -1;
+    flex-basis: 100%;
+  }
 }
 
 /* ================================================================
@@ -1175,13 +1896,45 @@ figcaption {
   min-height: 0;
 }
 
-.is-horizontal .hero-meta {
-  transform: translateY(calc((1 - var(--intro, 0)) * 100%));
+/* The video starts as a pane on the right, the whole frame scaled down, and
+   grows to fill the screen as you scroll. script.js measures the pane
+   (--pane-x, --pane-y, --pane-s) so it clears the title, top bar and info row. */
+.is-horizontal .hero-media {
+  transform-origin: 0 0;
+  transform:
+    translate(calc(var(--pane-x, 0px) * (1 - var(--intro, 0))), calc(var(--pane-y, 0px) * (1 - var(--intro, 0))))
+    scale(calc(var(--pane-s, 1) + (1 - var(--pane-s, 1)) * var(--intro, 0)));
+  will-change: transform;
 }
 
-/* [ Download ] arrives with the bottom bar */
-.is-horizontal .hero-download {
+/* The version is always there; the other three rise in with the gradient,
+   in step with the scroll */
+.is-horizontal .hero-meta .meta-cell + .meta-cell {
   opacity: var(--intro, 0);
+  transform: translateY(calc((1 - var(--intro, 0)) * 40px));
+}
+
+/* The dark wash only matters once the video sits behind the text */
+.is-horizontal .hero-media::after {
+  opacity: var(--intro, 0);
+}
+
+/* [ Download ] slides in from the left as you scroll and pushes
+   [ Watch full preview ] along; --dl-shift is its width plus the gap */
+.is-horizontal .hero-actions {
+  position: relative;
+}
+
+.is-horizontal .hero-download {
+  position: absolute;
+  left: 0;
+  top: 0;
+  opacity: var(--intro, 0);
+  transform: translateX(calc((var(--intro, 0) - 1) * var(--dl-shift, 0px)));
+}
+
+.is-horizontal .hero-actions .video-facade {
+  transform: translateX(calc(var(--intro, 0) * var(--dl-shift, 0px)));
 }
 
 .is-horizontal:not(.is-scrolled) .hero-download {
@@ -1189,16 +1942,30 @@ figcaption {
 }
 
 /* Statement */
+/* Golden ratio both ways: the statement takes the wide column, the side
+   column splits 1 : 1.618 into the note and the drawing */
 .is-horizontal .panel-intro {
-  width: 80vw;
-  grid-template-columns: 1fr 22rem;
-  align-content: start;
+  width: 100vw;
+  height: 100%;
+  grid-template-columns: minmax(0, 1.618fr) minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr) minmax(0, 1.618fr);
   column-gap: 6vw;
+  row-gap: 0;
+  padding-bottom: calc(var(--ruler-h) + 40px);
 }
 
 .is-horizontal .statement {
-  font-size: clamp(3rem, 5.4vw, 6.6rem);
-  max-width: 15ch;
+  grid-row: 1 / -1;
+  align-self: start;
+  max-width: none;
+  font-size: clamp(3rem, 5vw, 6.2rem);
+}
+
+.is-horizontal .intro-aside {
+  grid-column: 2;
+  grid-row: 1;
+  align-self: start;
+  padding-top: 0.6em;
 }
 
 /* Features: heading column, then a loose, staggered field of sketches */
@@ -1217,12 +1984,28 @@ figcaption {
   width: max(90vw, 1100px);
   grid-template-columns: repeat(3, 1fr);
   align-content: center;
-  gap: 2.5vh 6vw;
+  gap: 6vh 6vw;
   margin-top: 1vh;
 }
 
-.is-horizontal .feature:nth-child(3n + 2) {
-  transform: translateY(20px);
+/* Scattered like notes pinned to a board: small offsets and tilts */
+.feature {
+  --rot: 0deg;
+  --dx: 0px;
+  --dy: 0px;
+  transform: translate(var(--dx), var(--dy)) rotate(var(--rot));
+}
+
+.feature:nth-child(1) { --rot: -1.6deg; --dy: -6px; }
+.feature:nth-child(2) { --rot: 1.2deg; --dx: 10px; --dy: 26px; }
+.feature:nth-child(3) { --rot: -0.7deg; --dx: -6px; --dy: 4px; }
+.feature:nth-child(4) { --rot: 2deg; --dx: 14px; --dy: 8px; }
+.feature:nth-child(5) { --rot: -1.4deg; --dy: 22px; }
+.feature:nth-child(6) { --rot: 0.9deg; --dx: -10px; --dy: -10px; }
+
+html:not(.is-horizontal) .feature {
+  --dx: 0px;
+  --dy: 0px;
 }
 
 .is-horizontal .sketch {
@@ -1248,8 +2031,18 @@ figcaption {
 
 .is-horizontal .preview-head {
   flex: none;
-  width: 21rem;
-  padding-top: 10px;
+  display: flex;
+  height: var(--shot-h);
+}
+
+/* Reads bottom to top, at the same size as the other headings */
+.is-horizontal .preview-head .panel-title {
+  margin: 0;
+  align-self: flex-end;
+  line-height: 1;
+  white-space: nowrap;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
 }
 
 .is-horizontal .gallery {
@@ -1288,7 +2081,7 @@ figcaption {
    Right: the live sample and the variables. Snaps into place (script.js). */
 .is-horizontal .panel-customise {
   width: 100vw;
-  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1.618fr) minmax(0, 1fr);
   column-gap: 5vw;
   align-content: start;
   padding-top: calc(var(--bar-h) + 16px);
@@ -1308,15 +2101,37 @@ figcaption {
   margin-top: 10px;
 }
 
-.is-horizontal .customise-controls {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0 56px;
+/* Two columns, two rows: the labels on the left, the palette and the
+   ruler on the right, each label centred on its bar */
+@media (min-width: 769px) {
+  .customise-controls {
+    grid-template-columns: max-content minmax(0, 1fr);
+    align-items: start;
+    gap: 26px 40px;
+    margin-top: 30px;
+  }
+
+  .customise-controls .control {
+    display: contents;
+  }
+
+  .customise-controls .control .label {
+    display: flex;
+    align-items: center;
+    height: 38px;
+    margin: 0;
+    white-space: nowrap;
+  }
+
+  /* As wide as "Corner radius [24px]", so the bars never shift as the
+     number changes between one and two digits */
+  .customise-controls .control .label {
+    min-width: 22ch;
+  }
 }
 
-.is-horizontal .customise-controls .control {
+.is-horizontal .customise-controls {
   margin-top: 22px;
-  flex: 1 1 260px;
 }
 
 .is-horizontal .customise-main .code-block {
@@ -1336,20 +2151,11 @@ figcaption {
   padding-top: 26px;
 }
 
-.is-horizontal .sample {
-  flex-direction: column;
-  align-items: flex-start;
-}
-
-.is-horizontal .sample-card {
-  width: 100%;
-}
-
 /* Install: last screen */
 .is-horizontal .panel-install {
   width: 100vw;
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
-  column-gap: 7vw;
+  grid-template-columns: minmax(0, 1.618fr) minmax(0, 1fr);
+  column-gap: 6vw;
   align-content: start;
 }
 
@@ -1448,8 +2254,6 @@ figcaption {
   transform: scale(1.4);
 }
 
-
-
 /* ================================================================
    TABLET AND PHONE: a plain vertical page, tuned for reading.
    No inversion here; solid shades keep every line legible.
@@ -1477,20 +2281,40 @@ html:not(.is-horizontal) .panel {
   border-top: 1px solid var(--line);
 }
 
+/* The video is its own 16:9 block under the top bar, not a background */
 html:not(.is-horizontal) .panel-hero {
+  display: flex;
+  flex-direction: column;
   border-top: 0;
-  min-height: 100svh;
+  min-height: 0;
+  padding-top: calc(var(--bar-h) + 16px);
   padding-bottom: 32px;
+  isolation: auto;
 }
 
+html:not(.is-horizontal) .hero-media {
+  position: relative;
+  inset: auto;
+  z-index: auto;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+html:not(.is-horizontal) .hero-media::after,
 html:not(.is-horizontal) .hero-shade {
-  opacity: 1;
-  background: linear-gradient(to top, #000 0%, rgba(0, 0, 0, 0.85) 32%, rgba(0, 0, 0, 0.35) 62%, rgba(0, 0, 0, 0.2) 100%);
+  display: none;
+}
+
+html:not(.is-horizontal) .hero-video iframe {
+  width: 100%;
+  height: 100%;
 }
 
 html:not(.is-horizontal) .hero-title-block {
-  align-self: end;
-  padding-bottom: 36px;
+  align-self: stretch;
+  padding: 32px 0 36px;
 }
 
 html:not(.is-horizontal) .hero-meta {
@@ -1546,7 +2370,7 @@ html:not(.is-horizontal) .code-block pre {
   html:not(.is-horizontal) .panel-intro,
   html:not(.is-horizontal) .panel-install,
   html:not(.is-horizontal) .panel-customise {
-    grid-template-columns: 1.2fr 1fr;
+    grid-template-columns: minmax(0, 1.618fr) minmax(0, 1fr);
     align-items: start;
     column-gap: 48px;
   }
@@ -1557,19 +2381,12 @@ html:not(.is-horizontal) .code-block pre {
 }
 
 @media (max-width: 1023px) {
-  .bar-support {
+  .bar-percent {
     display: none;
   }
 
-  .bar-percent {
-    position: static;
-    transform: none;
-    justify-self: end;
-  }
-
-  .bar {
-    grid-template-columns: repeat(5, auto) 1fr;
-    column-gap: 3vw;
+  .bar-nav {
+    margin-right: 0;
   }
 }
 
@@ -1579,17 +2396,13 @@ html:not(.is-horizontal) .code-block pre {
     --pad: 20px;
   }
 
-  .bar {
-    grid-template-columns: 1fr auto auto;
-    column-gap: 18px;
-  }
-
   .bar-nav {
     display: none;
   }
 
   .menu-toggle {
     display: block;
+    margin-left: auto;
     padding: 12px 0 12px 8px;
     font-family: var(--mono);
     font-size: 12px;
@@ -1602,19 +2415,33 @@ html:not(.is-horizontal) .code-block pre {
     z-index: 99;
     display: flex;
     flex-direction: column;
-    gap: 6px;
-    padding: 20px var(--pad) 32px;
-    background: rgba(0, 0, 0, 0.97);
-    border-bottom: 1px solid var(--line);
-    font-family: var(--sans);
-    font-size: 2.1rem;
-    font-weight: 500;
-    letter-spacing: -0.03em;
+    inset: var(--bar-h) var(--pad) auto auto;
+    align-items: flex-start;
+    gap: 2px;
+    min-width: 11.5rem;
+    padding: 10px 0;
+    background: #000;
+    border: 1px solid var(--line);
+    font-family: var(--mono);
+    font-size: 13px;
+    letter-spacing: 0.02em;
     text-transform: uppercase;
     opacity: 0;
     visibility: hidden;
     transform: translateY(-8px);
     transition: opacity 0.25s var(--ease), transform 0.35s var(--ease), visibility 0s linear 0.35s;
+  }
+
+  .menu-panel a {
+    padding: 10px 16px;
+  }
+
+  .menu-panel a::before {
+    content: "[ ";
+  }
+
+  .menu-panel a::after {
+    content: " ]";
   }
 
   .menu-panel.open {
@@ -1646,19 +2473,43 @@ html:not(.is-horizontal) .code-block pre {
     gap: 20px 12px;
   }
 
-  .hero-meta .meta-cell:first-child,
-  .hero-meta .meta-cell:last-child {
+  .hero-meta .meta-cell:first-child {
     grid-column: 1 / -1;
-  }
-
-  .hero-meta .plain-list {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 2px 14px;
   }
 
   .statement {
     font-size: 2.3rem;
+  }
+
+  html:not(.is-horizontal) .panel-hero {
+    padding-top: var(--bar-h);
+  }
+
+  html:not(.is-horizontal) .hero-media {
+    width: calc(100% + 2 * var(--pad));
+    margin: 0 calc(-1 * var(--pad));
+  }
+
+  /* The Jellyfin drawing sits behind the statement, off the right edge */
+  html:not(.is-horizontal) .panel-intro {
+    position: relative;
+    overflow: hidden;
+  }
+
+  html:not(.is-horizontal) .sketch-logo {
+    position: absolute;
+    top: calc(var(--bar-h) - 10px);
+    right: -90px;
+    z-index: 0;
+    width: 280px;
+    opacity: 0.38;
+    pointer-events: none;
+  }
+
+  html:not(.is-horizontal) .statement,
+  html:not(.is-horizontal) .intro-aside {
+    position: relative;
+    z-index: 1;
   }
 
   .panel-title {
@@ -1674,15 +2525,6 @@ html:not(.is-horizontal) .code-block pre {
     height: 80px;
   }
 
-  .sample-card {
-    width: 100%;
-    max-width: none;
-  }
-
-  .var-table th {
-    white-space: normal;
-  }
-
   .os-name {
     font-size: 1.7rem;
   }
@@ -1690,6 +2532,16 @@ html:not(.is-horizontal) .code-block pre {
   .download-btn {
     width: 100%;
     justify-content: space-between;
+  }
+
+  /* On phones: the button, then the note under it */
+  .install-action {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .install-action .install-note {
+    order: 1;
   }
 
   .install-links {
@@ -1717,7 +2569,41 @@ html:not(.is-horizontal) .code-block pre {
   }
 
   .sketch path,
-  .scribble-underline path {
+  .sketch-logo path,
+  .scribble-underline path,
+  .only-circle path,
+  .weave path {
+    animation: none !important;
     stroke-dashoffset: 0;
   }
+
+  .sketch {
+    opacity: 1;
+  }
+
+  .weave {
+    display: none;
+  }
+}
+/* No focus ring on the video, the colour swatches and the two sliders:
+   script.js also takes them out of the Tab order, so they never get one */
+.hero-media,
+.video-facade,
+.video-dialog-frame,
+.player-track,
+.swatch,
+.radius-slider,
+.radius-stops button {
+  outline: none !important;
+}
+
+/* Parallax on the home screen video: the picture drifts a little against
+   the pointer inside its frame (script.js sets --px and --py) */
+.is-horizontal .hero-media {
+  overflow: hidden;
+}
+
+.is-horizontal .hero-poster img,
+.is-horizontal .hero-video {
+  transform: translate3d(var(--px, 0px), var(--py, 0px), 0) scale(var(--pz, 1));
 }

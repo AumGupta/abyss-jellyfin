@@ -43,7 +43,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-        href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600&family=Google+Sans+Code:wght@400;500&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600&family=Google+Sans+Code:wght@400;500;700&display=swap"
         rel="stylesheet" />
     <link rel="preload" as="image" href="assets/images/1.webp" type="image/webp" fetchpriority="high" />
     <link rel="stylesheet" href="style.css" />
@@ -52,6 +52,8 @@
         if (matchMedia('(min-width: 1024px) and (min-height: 600px)').matches) {
             document.documentElement.classList.add('is-horizontal');
         }
+        // Show the entry loader (only when scripts run, so it can never get stuck)
+        document.documentElement.classList.add('is-loading');
     </script>
     <script type="application/ld+json">
     {
@@ -100,6 +102,17 @@
 </head>
 
 <body>
+    <!-- Entry loader: the logo and percentage sit centred, then the logo flies to the top bar -->
+    <div class="loader" id="loader" aria-hidden="true">
+        <div class="loader-row">
+            <span class="loader-mark" id="loader-mark">
+                <img src="assets/favicon/apple-touch-icon.png" alt="" width="22" height="22" />
+                <span>Abyss</span>
+            </span>
+            <span class="loader-pct">[<span id="loader-pct">00</span>%]</span>
+        </div>
+    </div>
+
     <a class="skip-link" href="#install">Skip to install</a>
 
     <svg class="defs" width="0" height="0" aria-hidden="true" focusable="false">
@@ -123,7 +136,6 @@
             <a href="#customise">Customise</a>
             <a href="#install">Install</a>
         </nav>
-        <a href="#support" class="bar-support">[ Support ]</a>
         <span class="bar-percent" aria-hidden="true">[<span class="js-percent">00</span>%]</span>
         <button class="menu-toggle" id="nav-hamburger" type="button" aria-label="Open menu" aria-expanded="false"
             aria-controls="nav-mobile">[ Menu ]</button>
@@ -151,17 +163,17 @@
                         <div class="hero-video">
                             <div id="bg-video-player"></div>
                         </div>
-                        <div class="hero-shade"></div>
                     </div>
+                    <div class="hero-shade" aria-hidden="true"></div>
 
                     <div class="hero-title-block">
                         <h1 class="hero-title" id="hero-title">Abyss<span class="sr-only">,</span>
-                            <span class="hero-title-sub">The only Jellyfin theme you need</span>
+                            <span class="hero-title-sub">The <span class="only">only<svg class="only-circle" viewBox="0 0 120 60" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M88 9 C 66 3, 26 4, 10 17 C -2 28, 10 47, 42 52 C 72 56, 110 49, 113 31 C 115 17, 96 8, 70 7 C 55 6, 44 8, 36 11" /></svg></span> Jellyfin theme you need</span>
                         </h1>
                         <div class="hero-actions">
+                            <a href="#install" class="text-btn hero-download">[ Download ]</a>
                             <button class="video-facade" type="button" data-video-id="CAjI7qgvJzo"
                                 aria-haspopup="dialog">[ Watch full preview ]</button>
-                            <a href="#install" class="text-btn hero-download">[ Download ]</a>
                         </div>
                     </div>
 
@@ -171,49 +183,29 @@
                             <dd>[<span data-version>Latest</span>]</dd>
                         </div>
                         <div class="meta-cell">
-                            <div>
-                                <dt>Type</dt>
-                                <dd>Theme and installer</dd>
-                            </div>
-                            <div>
-                                <dt>Works with</dt>
-                                <dd>Jellyfin 10.10 to 12.1</dd>
-                            </div>
+                            <dt>Works with</dt>
+                            <dd>Jellyfin 10.10 to 12.1</dd>
                         </div>
                         <div class="meta-cell">
-                            <div>
-                                <dt>License</dt>
-                                <dd>MIT, free</dd>
-                            </div>
+                            <dt>Runs on</dt>
+                            <dd>Windows, macOS, Linux, Docker <span class="lc">and others</span></dd>
                         </div>
                         <div class="meta-cell">
-                            <div>
-                                <dt>Platforms</dt>
-                                <dd>Windows, macOS, Linux, Docker</dd>
-                            </div>
-                        </div>
-                        <div class="meta-cell">
-                            <dt>What it styles</dt>
-                            <dd>
-                                <ul class="plain-list">
-                                    <li>Home and libraries</li>
-                                    <li>Detail pages</li>
-                                    <li>Video and music player</li>
-                                    <li>Dialogs, menus and toasts</li>
-                                    <li>Login and search</li>
-                                </ul>
-                            </dd>
+                            <dt>License</dt>
+                            <dd>MIT, free</dd>
                         </div>
                     </dl>
                 </section>
 
                 <!-- STATEMENT -->
                 <section class="panel panel-intro" data-name="About" aria-label="About Abyss">
-                    <p class="statement">Jellyfin, reskinned almost everywhere. Frosted glass, quiet type, and
-                        motion that never snaps.</p>
-                    <p class="intro-aside">Abyss is one stylesheet that restyles the Jellyfin web client from the
-                        home screen to the player. Paste one line into your Custom CSS, or let the installer set up
-                        the theme, home sections and the Spotlight banner for you.</p>
+                    <p class="statement">Jellyfin, reskinned. Frosted glass, quiet type, motion that never snaps.</p>
+                    <p class="intro-aside">One stylesheet for the whole web client. Paste one line into Custom CSS, or
+                        let the installer do it.</p>
+                    <svg class="sketch-logo" viewBox="0 0 200 180" aria-hidden="true">
+                        <path pathLength="1" d="M97 17 C 104 11, 112 15, 117 23 C 129 41, 145 63, 158 86 C 168 103, 180 121, 186 137 C 192 151, 187 163, 171 165 C 150 168, 127 171, 101 170 C 77 171, 52 169, 31 166 C 15 164, 9 152, 15 138 C 22 119, 33 100, 44 82 C 56 61, 69 42, 81 25 C 86 18, 91 15, 101 15" />
+                        <path pathLength="1" d="M98 66 C 103 61, 108 64, 111 70 C 118 82, 126 95, 133 109 C 137 117, 141 126, 139 131 C 136 137, 130 137, 123 137 C 113 139, 90 140, 76 137 C 66 136, 60 132, 61 125 C 62 118, 67 110, 72 101 C 78 89, 85 77, 92 69 C 95 66, 98 64, 103 65" />
+                    </svg>
                 </section>
 
                 <!-- FEATURES -->
@@ -223,7 +215,6 @@
                         <h2 class="panel-title" id="features-title">Crafted for clarity.</h2>
                         <svg class="scribble-underline" viewBox="0 0 320 24" aria-hidden="true">
                             <path pathLength="1" d="M4 15 C 60 7, 120 19, 180 11 S 280 6, 316 13" />
-                            <path pathLength="1" d="M40 20 C 110 15, 190 21, 290 16" />
                         </svg>
                     </header>
                     <div class="features-list" role="list">
@@ -235,8 +226,7 @@
                                 <path pathLength="1" d="M88 92 l6 0" />
                             </svg>
                             <h3>One-click installer</h3>
-                            <p>Run <code>abyss-setup-vX.X.X</code> for your platform. It applies the CSS, sets the
-                                dark theme, orders your home sections, installs Spotlight and restarts Jellyfin.</p>
+                            <p>Applies the theme, sets up your home screen and adds Spotlight, then restarts Jellyfin.</p>
                         </article>
                         <article class="feature" role="listitem">
                             <svg class="sketch" viewBox="0 0 120 120" aria-hidden="true">
@@ -246,8 +236,7 @@
                                 <path pathLength="1" d="M98 24 l9 -10 M104 32 l12 -3 M90 20 l1 -12" />
                             </svg>
                             <h3>Spotlight home banner</h3>
-                            <p>A cinematic banner for your current Continue Watching item, with the backdrop,
-                                rating, runtime and score, and a button to resume where you stopped.</p>
+                            <p>A full-width banner for what you are watching, with one click to resume.</p>
                         </article>
                         <article class="feature" role="listitem">
                             <svg class="sketch" viewBox="0 0 120 120" aria-hidden="true">
@@ -258,8 +247,7 @@
                                 <path pathLength="1" d="M54 84 q10 -6 20 0" />
                             </svg>
                             <h3>Frosted glass surfaces</h3>
-                            <p>The header, drawer, dialogs, toasts and footer blur what sits behind them, so every
-                                layer reads as depth rather than another box.</p>
+                            <p>Menus, dialogs and the header blur what sits behind them.</p>
                         </article>
                         <article class="feature" role="listitem">
                             <svg class="sketch" viewBox="0 0 120 120" aria-hidden="true">
@@ -269,8 +257,7 @@
                                 <path pathLength="1" d="M28 18 l4 8 M60 10 l0 10 M92 18 l-4 8" />
                             </svg>
                             <h3>Motion that never snaps</h3>
-                            <p>Home rows fade up in sequence on load, the favourite heart springs, and every
-                                transition runs on a tuned <code>cubic-bezier</code> curve.</p>
+                            <p>Rows fade in, hearts spring, and every transition eases.</p>
                         </article>
                         <article class="feature" role="listitem">
                             <svg class="sketch" viewBox="0 0 120 120" aria-hidden="true">
@@ -278,8 +265,7 @@
                                 <path pathLength="1" d="M46 38 L47 90 L60 78 L70 98 L79 94 L69 74 L87 73 Z" />
                             </svg>
                             <h3>Every element styled</h3>
-                            <p>Cards, sliders, inputs, the player controls, chapter thumbnails, cast photos at nine
-                                breakpoints, the login page and the metadata manager.</p>
+                            <p>From cards and sliders to the player, login and metadata editor.</p>
                         </article>
                         <article class="feature" role="listitem">
                             <svg class="sketch" viewBox="0 0 120 120" aria-hidden="true">
@@ -288,8 +274,7 @@
                                 <path pathLength="1" d="M62 80 C66 84 69 87 72 90 C78 82 85 74 94 66" />
                             </svg>
                             <h3>Jellyfin 12 ready</h3>
-                            <p>Styles both the new Modern (MUI) interface and the Desktop (Legacy) one, with a Lite
-                                mode for TVs and low-power devices.</p>
+                            <p>Covers the new and legacy interfaces, plus a Lite mode for TVs.</p>
                         </article>
                     </div>
                 </section>
@@ -299,83 +284,81 @@
                     aria-labelledby="preview-title">
                     <header class="panel-head preview-head">
                         <h2 class="panel-title" id="preview-title">See it in action.</h2>
-                        <p class="panel-desc">Home, libraries, the player and music, all in the Jellyfin web client
-                            with Abyss loaded.</p>
                     </header>
                     <div class="gallery">
                         <figure class="shot shot-wide">
                             <picture><source srcset="assets/images/1.webp" type="image/webp" /><img
                                     src="assets/images/1.png" alt="Abyss theme home screen" width="2857" height="1800"
                                     loading="lazy" decoding="async" /></picture>
-                            <figcaption>[ Home ]</figcaption>
+                            <figcaption><span>[ Home ]</span></figcaption>
                         </figure>
                         <figure class="shot shot-tall">
                             <picture><source srcset="assets/images/2.webp" type="image/webp" /><img
                                     src="assets/images/2.png" alt="Abyss sidebar navigation" width="671" height="1747"
                                     loading="lazy" decoding="async" /></picture>
-                            <figcaption>[ Sidebar ]</figcaption>
+                            <figcaption><span>[ Sidebar ]</span></figcaption>
                         </figure>
                         <figure class="shot shot-wide">
                             <picture><source srcset="assets/images/3.webp" type="image/webp" /><img
                                     src="assets/images/3.png" alt="Abyss video player" width="2880" height="1800"
                                     loading="lazy" decoding="async" /></picture>
-                            <figcaption>[ Player ]</figcaption>
+                            <figcaption><span>[ Player ]</span></figcaption>
                         </figure>
                         <figure class="shot shot-tall">
                             <picture><source srcset="assets/images/5.webp" type="image/webp" /><img
                                     src="assets/images/5.png" alt="Abyss card layout" width="806" height="1399"
                                     loading="lazy" decoding="async" /></picture>
-                            <figcaption>[ Cards ]</figcaption>
+                            <figcaption><span>[ Cards ]</span></figcaption>
                         </figure>
                         <div class="shot-col">
                             <figure class="shot">
                                 <picture><source srcset="assets/images/4.webp" type="image/webp" /><img
                                         src="assets/images/4.png" alt="Abyss card hover state" width="1566"
                                         height="1159" loading="lazy" decoding="async" /></picture>
-                                <figcaption>[ Card hover ]</figcaption>
+                                <figcaption><span>[ Card hover ]</span></figcaption>
                             </figure>
                             <figure class="shot">
                                 <picture><source srcset="assets/images/6.webp" type="image/webp" /><img
                                         src="assets/images/6.png" alt="Abyss UI detail" width="517" height="136"
                                         loading="lazy" decoding="async" /></picture>
-                                <figcaption>[ UI detail ]</figcaption>
+                                <figcaption><span>[ UI detail ]</span></figcaption>
                             </figure>
                         </div>
                         <figure class="shot shot-wide">
                             <picture><source srcset="assets/images/movies-1.webp" type="image/webp" /><img
                                     src="assets/images/movies-1.png" alt="Abyss movies library" width="2823"
                                     height="1799" loading="lazy" decoding="async" /></picture>
-                            <figcaption>[ Movies ]</figcaption>
+                            <figcaption><span>[ Movies ]</span></figcaption>
                         </figure>
                         <figure class="shot shot-wide">
                             <picture><source srcset="assets/images/shows-1.webp" type="image/webp" /><img
                                     src="assets/images/shows-1.png" alt="Abyss shows library" width="2852"
                                     height="1799" loading="lazy" decoding="async" /></picture>
-                            <figcaption>[ Shows ]</figcaption>
+                            <figcaption><span>[ Shows ]</span></figcaption>
                         </figure>
                         <figure class="shot shot-wide">
                             <picture><source srcset="assets/images/music1.webp" type="image/webp" /><img
                                     src="assets/images/music1.png" alt="Abyss music suggestions" width="2861"
                                     height="1800" loading="lazy" decoding="async" /></picture>
-                            <figcaption>[ Music ]</figcaption>
+                            <figcaption><span>[ Music ]</span></figcaption>
                         </figure>
                         <figure class="shot shot-wide">
                             <picture><source srcset="assets/images/music2.webp" type="image/webp" /><img
                                     src="assets/images/music2.png" alt="Abyss music albums grid" width="2859"
                                     height="1800" loading="lazy" decoding="async" /></picture>
-                            <figcaption>[ Music albums ]</figcaption>
+                            <figcaption><span>[ Music albums ]</span></figcaption>
                         </figure>
                         <figure class="shot shot-wide">
                             <picture><source srcset="assets/images/music3.webp" type="image/webp" /><img
                                     src="assets/images/music3.png" alt="Abyss now playing screen" width="2854"
                                     height="1800" loading="lazy" decoding="async" /></picture>
-                            <figcaption>[ Now playing ]</figcaption>
+                            <figcaption><span>[ Now playing ]</span></figcaption>
                         </figure>
                         <figure class="shot shot-wide">
                             <picture><source srcset="assets/images/music4.webp" type="image/webp" /><img
                                     src="assets/images/music4.png" alt="Abyss music queue" width="2856"
                                     height="1800" loading="lazy" decoding="async" /></picture>
-                            <figcaption>[ Queue ]</figcaption>
+                            <figcaption><span>[ Queue ]</span></figcaption>
                         </figure>
                     </div>
                 </section>
@@ -386,30 +369,33 @@
                     <div class="customise-main">
                         <header class="panel-head">
                             <h2 class="panel-title" id="customise-title">Make it yours.</h2>
-                            <p class="panel-desc">Override three variables after the import line. Pick a colour or a
-                                corner radius here and the code, the sample and this page follow.</p>
+                            <p class="panel-desc">Pick a colour and a corner radius, then copy the CSS.</p>
                         </header>
                         <div class="customise-controls">
-                            <fieldset class="control">
-                            <legend class="label">Accent colour</legend>
+                            <div class="control" role="group" aria-labelledby="accent-label">
+                            <p class="label" id="accent-label">Accent colour</p>
                             <div class="swatches">
-                                <button class="swatch active" type="button" style="--c: 245, 245, 247"
-                                    data-val="245, 245, 247" aria-pressed="true"><span>Default</span></button>
-                                <button class="swatch" type="button" style="--c: 255, 250, 240"
-                                    data-val="255, 250, 240" aria-pressed="false"><span>Warm</span></button>
-                                <button class="swatch" type="button" style="--c: 100, 160, 255"
-                                    data-val="100, 160, 255" aria-pressed="false"><span>Blue</span></button>
+                                <button class="swatch active" type="button" style="--c: 245, 245, 247" data-val="245, 245, 247"
+                                    aria-pressed="true" aria-label="Default"><span class="swatch-name" aria-hidden="true">Default</span></button>
+                                <button class="swatch" type="button" style="--c: 255, 250, 240" data-val="255, 250, 240"
+                                    aria-pressed="false" aria-label="Warm"><span class="swatch-name" aria-hidden="true">Warm</span></button>
+                                <button class="swatch" type="button" style="--c: 250, 204, 72" data-val="250, 204, 72"
+                                    aria-pressed="false" aria-label="Yellow"><span class="swatch-name" aria-hidden="true">Yellow</span></button>
+                                <button class="swatch" type="button" style="--c: 100, 160, 255" data-val="100, 160, 255"
+                                    aria-pressed="false" aria-label="Blue"><span class="swatch-name" aria-hidden="true">Blue</span></button>
                                 <button class="swatch" type="button" style="--c: 50, 200, 180" data-val="50, 200, 180"
-                                    aria-pressed="false"><span>Teal</span></button>
-                                <button class="swatch" type="button" style="--c: 255, 100, 120"
-                                    data-val="255, 100, 120" aria-pressed="false"><span>Rose</span></button>
+                                    aria-pressed="false" aria-label="Teal"><span class="swatch-name" aria-hidden="true">Teal</span></button>
+                                <button class="swatch" type="button" style="--c: 255, 100, 120" data-val="255, 100, 120"
+                                    aria-pressed="false" aria-label="Rose"><span class="swatch-name" aria-hidden="true">Rose</span></button>
                             </div>
-                        </fieldset>
+                        </div>
                             <div class="control">
                             <label class="label" for="radius-slider">Corner radius
                                 [<span class="radius-display">12px</span>]</label>
+                            <div class="radius-field">
                             <input type="range" id="radius-slider" class="radius-slider" min="0" max="24" step="1"
                                 value="12" />
+                                <div class="radius-scale" aria-hidden="true"><span style="--p: 0.0833">2</span><span style="--p: 0.2500">6</span><span style="--p: 0.4167">10</span><span style="--p: 0.5833">14</span><span style="--p: 0.7500">18</span><span style="--p: 0.9167">22</span></div>
                                 <div class="radius-stops" role="group" aria-label="Corner radius presets">
                                 <button type="button" data-val="0">0</button>
                                 <button type="button" data-val="4">4</button>
@@ -418,6 +404,7 @@
                                 <button type="button" data-val="16">16</button>
                                 <button type="button" data-val="20">20</button>
                                 <button type="button" data-val="24">24</button>
+                            </div>
                             </div>
                             </div>
                         </div>
@@ -444,37 +431,30 @@
                         </div>
                     </div>
                     <div class="customise-side">
-                        <div class="sample" aria-label="Live sample of the accent and radius">
-                            <div class="sample-card" id="prev-card">
-                                <span class="sample-play" id="prev-play-btn" aria-hidden="true">
-                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
-                                        <path d="M8 5v14l11-7z" />
-                                    </svg>
-                                </span>
-                                <span class="sample-bar"><span class="sample-progress"></span></span>
+                        <figure class="mock" aria-label="Preview of your accent colour and corner radius">
+                            <figcaption class="mock-label">Preview</figcaption>
+                            <div class="mock-app" aria-hidden="true">
+                                <div class="mock-top">
+                                    <span class="mock-logo"></span>
+                                    <span class="mock-tabs"><span class="is-on">Home</span><span>Favourites</span></span>
+                                    <span class="mock-avatar"></span>
+                                </div>
+                                <div class="mock-hero">
+                                    <span class="mock-kicker">Continue watching</span>
+                                    <span class="mock-title">Your next episode</span>
+                                    <span class="mock-meta"><span>S2:E4</span><span>48m</span></span>
+                                    <span class="mock-play"><svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor"><path d="M8 5v14l11-7z" /></svg>Resume</span>
+                                    <span class="mock-progress"><span></span></span>
+                                </div>
+                                <span class="mock-row-title">Recently added</span>
+                                <div class="mock-row">
+                                    <span class="mock-card c1"><span class="mock-bar"><span style="width: 70%"></span></span></span>
+                                    <span class="mock-card c2"><span class="mock-pill">3</span></span>
+                                    <span class="mock-card c3"></span>
+                                    <span class="mock-card c4"><span class="mock-bar"><span style="width: 30%"></span></span></span>
+                                </div>
                             </div>
-                            <div class="sample-tabs" aria-hidden="true">
-                                <span class="sample-tab is-active">Home</span>
-                                <span class="sample-tab">Favourites</span>
-                            </div>
-                        </div>
-                        <table class="var-table">
-                            <caption class="sr-only">Theme variables</caption>
-                            <tbody>
-                                <tr>
-                                    <th scope="row"><code>--abyss-accent</code></th>
-                                    <td>Highlight colour (R, G, B)</td>
-                                </tr>
-                                <tr>
-                                    <th scope="row"><code>--abyss-radius</code></th>
-                                    <td>Corner rounding everywhere</td>
-                                </tr>
-                                <tr>
-                                    <th scope="row"><code>--abyss-indicator</code></th>
-                                    <td>Episode count pill colour</td>
-                                </tr>
-                            </tbody>
-                        </table>
+                        </figure>
                     </div>
                 </section>
 
@@ -483,32 +463,33 @@
                     <div class="install-main">
                         <header class="panel-head">
                             <h2 class="panel-title" id="install-title">One click. Done.</h2>
-                            <p class="panel-desc">Pick your platform, download the installer and run it. It asks for
-                                your server address and admin login, then does the rest.</p>
+                            <p class="panel-desc">Download, run, sign in with your Jellyfin admin account. That is it.</p>
                         </header>
 
                         <div class="os-picker" role="group" aria-label="Select your operating system">
                             <button class="os-card" type="button" data-os="linux" aria-pressed="false">
-                                <span class="os-name">Linux</span><span class="os-ext">.sh</span>
+                                <span class="os-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12.504 0c-.155 0-.315.008-.48.021-4.226.333-3.105 4.807-3.17 6.298-.076 1.092-.3 1.953-1.05 3.02-.885 1.051-2.127 2.75-2.716 4.521-.278.832-.41 1.684-.287 2.489a.424.424 0 00-.11.135c-.26.268-.45.6-.663.839-.199.199-.485.267-.797.4-.313.136-.658.269-.864.68-.09.189-.136.394-.132.602 0 .199.027.4.055.536.058.399.116.728.04.97-.249.68-.28 1.145-.106 1.484.174.334.535.47.94.601.81.2 1.91.135 2.774.6.926.466 1.866.67 2.616.47.526-.116.97-.464 1.208-.946.587-.003 1.23-.269 2.26-.334.699-.058 1.574.267 2.577.2.025.134.063.198.114.333l.003.003c.391.778 1.113 1.132 1.884 1.071.771-.06 1.592-.536 2.257-1.306.631-.765 1.683-1.084 2.378-1.503.348-.199.629-.469.649-.853.023-.4-.2-.811-.714-1.376v-.097l-.003-.003c-.17-.2-.25-.535-.338-.926-.085-.401-.182-.786-.492-1.046h-.003c-.059-.054-.123-.067-.188-.135a.357.357 0 00-.19-.064c.431-1.278.264-2.55-.173-3.694-.533-1.41-1.465-2.638-2.175-3.483-.796-1.005-1.576-1.957-1.56-3.368.026-2.152.236-6.133-3.544-6.139zm.529 3.405h.013c.213 0 .396.062.584.198.19.135.33.332.438.533.105.259.158.459.166.724 0-.02.006-.04.006-.06v.105a.086.086 0 01-.004-.021l-.004-.024a1.807 1.807 0 01-.15.706.953.953 0 01-.213.335.71.71 0 00-.088-.042c-.104-.045-.198-.064-.284-.133a1.312 1.312 0 00-.22-.066c.05-.06.146-.133.183-.198.053-.128.082-.264.088-.402v-.02a1.21 1.21 0 00-.061-.4c-.045-.134-.101-.2-.183-.333-.084-.066-.167-.132-.267-.132h-.016c-.093 0-.176.03-.262.132a.8.8 0 00-.205.334 1.18 1.18 0 00-.09.4v.019c.002.089.008.179.02.267-.193-.067-.438-.135-.607-.202a1.635 1.635 0 01-.018-.2v-.02a1.772 1.772 0 01.15-.768c.082-.22.232-.406.43-.533a.985.985 0 01.594-.2zm-2.962.059h.036c.142 0 .27.048.399.135.146.129.264.288.344.465.09.199.14.4.153.667v.004c.007.134.006.2-.002.266v.08c-.03.007-.056.018-.083.024-.152.055-.274.135-.393.2.012-.09.013-.18.003-.267v-.015c-.012-.133-.04-.2-.082-.333a.613.613 0 00-.166-.267.248.248 0 00-.183-.064h-.021c-.071.006-.13.04-.186.132a.552.552 0 00-.12.27.944.944 0 00-.023.33v.015c.012.135.037.2.08.334.046.134.098.2.166.268.01.009.02.018.034.024-.07.057-.117.07-.176.136a.304.304 0 01-.131.068 2.62 2.62 0 01-.275-.402 1.772 1.772 0 01-.155-.667 1.759 1.759 0 01.08-.668 1.43 1.43 0 01.283-.535c.128-.133.26-.2.418-.2zm1.37 1.706c.332 0 .733.065 1.216.399.293.2.523.269 1.052.468h.003c.255.136.405.266.478.399v-.131a.571.571 0 01.016.47c-.123.31-.516.643-1.063.842v.002c-.268.135-.501.333-.775.465-.276.135-.588.292-1.012.267a1.139 1.139 0 01-.448-.067 3.566 3.566 0 01-.322-.198c-.195-.135-.363-.332-.612-.465v-.005h-.005c-.4-.246-.616-.512-.686-.71-.07-.268-.005-.47.193-.6.224-.135.38-.271.483-.336.104-.074.143-.102.176-.131h.002v-.003c.169-.202.436-.47.839-.601.139-.036.294-.065.466-.065zm2.8 2.142c.358 1.417 1.196 3.475 1.735 4.473.286.534.855 1.659 1.102 3.024.156-.005.33.018.513.064.646-1.671-.546-3.467-1.089-3.966-.22-.2-.232-.335-.123-.335.59.534 1.365 1.572 1.646 2.757.13.535.16 1.104.021 1.67.067.028.135.06.205.067 1.032.534 1.413.938 1.23 1.537v-.043c-.06-.003-.12 0-.18 0h-.016c.151-.467-.182-.825-1.065-1.224-.915-.4-1.646-.336-1.77.465-.008.043-.013.066-.018.135-.068.023-.139.053-.209.064-.43.268-.662.669-.793 1.187-.13.533-.17 1.156-.205 1.869v.003c-.02.334-.17.838-.319 1.35-1.5 1.072-3.58 1.538-5.348.334a2.645 2.645 0 00-.402-.533 1.45 1.45 0 00-.275-.333c.182 0 .338-.03.465-.067a.615.615 0 00.314-.334c.108-.267 0-.697-.345-1.163-.345-.467-.931-.995-1.788-1.521-.63-.4-.986-.87-1.15-1.396-.165-.534-.143-1.085-.015-1.645.245-1.07.873-2.11 1.274-2.763.107-.065.037.135-.408.974-.396.751-1.14 2.497-.122 3.854a8.123 8.123 0 01.647-2.876c.564-1.278 1.743-3.504 1.836-5.268.048.036.217.135.289.202.218.133.38.333.59.465.21.201.477.335.876.335.039.003.075.006.11.006.412 0 .73-.134.997-.268.29-.134.52-.334.74-.4h.005c.467-.135.835-.402 1.044-.7zm2.185 8.958c.037.6.343 1.245.882 1.377.588.134 1.434-.333 1.791-.765l.211-.01c.315-.007.577.01.847.268l.003.003c.208.199.305.53.391.876.085.4.154.78.409 1.066.486.527.645.906.636 1.14l.003-.007v.018l-.003-.012c-.015.262-.185.396-.498.595-.63.401-1.746.712-2.457 1.57-.618.737-1.37 1.14-2.036 1.191-.664.053-1.237-.2-1.574-.898l-.005-.003c-.21-.4-.12-1.025.056-1.69.176-.668.428-1.344.463-1.897.037-.714.076-1.335.195-1.814.12-.465.308-.797.641-.984l.045-.022zm-10.814.049h.01c.053 0 .105.005.157.014.376.055.706.333 1.023.752l.91 1.664.003.003c.243.533.754 1.064 1.189 1.637.434.598.77 1.131.729 1.57v.006c-.057.744-.48 1.148-1.125 1.294-.645.135-1.52.002-2.395-.464-.968-.536-2.118-.469-2.857-.602-.369-.066-.61-.2-.723-.4-.11-.2-.113-.602.123-1.23v-.004l.002-.003c.117-.334.03-.752-.027-1.118-.055-.401-.083-.71.043-.94.16-.334.396-.4.69-.533.294-.135.64-.202.915-.47h.002v-.002c.256-.268.445-.601.668-.838.19-.201.38-.336.663-.336zm7.159-9.074c-.435.201-.945.535-1.488.535-.542 0-.97-.267-1.28-.466-.154-.134-.28-.268-.373-.335-.164-.134-.144-.333-.074-.333.109.016.129.134.199.2.096.066.215.2.36.333.292.2.68.467 1.167.467.485 0 1.053-.267 1.398-.466.195-.135.445-.334.648-.467.156-.136.149-.267.279-.267.128.016.034.134-.147.332a8.097 8.097 0 01-.69.468zm-1.082-1.583V5.64c-.006-.02.013-.042.029-.05.074-.043.18-.027.26.004.063 0 .16.067.15.135-.006.049-.085.066-.135.066-.055 0-.092-.043-.141-.068-.052-.018-.146-.008-.163-.065zm-.551 0c-.02.058-.113.049-.166.066-.047.025-.086.068-.14.068-.05 0-.13-.02-.136-.068-.01-.066.088-.133.15-.133.08-.031.184-.047.259-.005.019.009.036.03.03.05v.02h.003z" /></svg></span><span class="os-name">Linux</span><span class="os-ext">.sh</span>
                             </button>
                             <button class="os-card" type="button" data-os="macos" aria-pressed="false">
-                                <span class="os-name">macOS</span><span class="os-ext">.sh</span>
+                                <span class="os-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701" /></svg></span><span class="os-name">macOS</span><span class="os-ext">.sh</span>
                             </button>
                             <button class="os-card" type="button" data-os="windows" aria-pressed="false">
-                                <span class="os-name">Windows</span><span class="os-ext">.exe</span>
+                                <span class="os-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2 4.3 10.6 3.1v8.3H2zM11.6 3 22 1.5v9.9H11.6zM2 12.6h8.6v8.3L2 19.7zM11.6 12.6H22v9.9l-10.4-1.5z" /></svg></span><span class="os-name">Windows</span><span class="os-ext">.exe</span>
                             </button>
                         </div>
 
-                        <a id="download-btn-active" href="https://github.com/AumGupta/abyss-jellyfin/releases/latest"
-                            target="_blank" rel="noopener noreferrer" class="download-btn">
-                            <span id="download-label-active">Download the installer</span>
-                            <svg width="22" height="22" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true">
-                                <path
-                                    d="M480-336 288-528l51-51 105 105v-342h72v342l105-105 51 51-192 192ZM263.72-192Q234-192 213-213.15T192-264v-72h72v72h432v-72h72v72q0 29.7-21.16 50.85Q725.68-192 695.96-192H263.72Z" />
-                            </svg>
-                        </a>
-                        <p class="install-note" id="install-note-active" aria-live="polite">Choose a platform
-                            above.</p>
+                        <div class="install-action">
+                            <p class="install-note panel-desc" id="install-note-active" aria-live="polite">Choose a platform
+                                above.</p>
+                            <a id="download-btn-active" href="https://github.com/AumGupta/abyss-jellyfin/releases/latest"
+                                target="_blank" rel="noopener noreferrer" class="download-btn">
+                                <span id="download-label-active">Download the installer</span>
+                                <svg width="22" height="22" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true">
+                                    <path
+                                        d="M480-336 288-528l51-51 105 105v-342h72v342l105-105 51 51-192 192ZM263.72-192Q234-192 213-213.15T192-264v-72h72v72h432v-72h72v72q0 29.7-21.16 50.85Q725.68-192 695.96-192H263.72Z" />
+                                </svg>
+                            </a>
+                        </div>
                     </div>
 
                     <div class="install-side">
@@ -542,9 +523,9 @@
 
                         <div class="support" id="support">
                             <p class="label">Support Abyss</p>
-                            <p class="support-text">Abyss is free and open source. If it made your server nicer, you can
-                                chip in to keep it going.</p>
+                            <p class="support-text">Abyss is free. If it made your server nicer, you can chip in :)</p>
                             <div class="support-links">
+                                <svg class="weave weave-back" viewBox="0 0 200 190" aria-hidden="true"><path pathLength="1" d="M100 178 C 70 150, 18 112, 16 70 C 14 36, 40 14, 66 20 C 86 25, 96 42, 100 58 C 106 38, 122 18, 148 16 C 176 15, 192 40, 186 72 C 178 116, 132 150, 98 182 C 94 186, 89 184, 92 177" /></svg>
                                 <a href="https://github.com/sponsors/AumGupta" target="_blank"
                                     rel="noopener noreferrer">Sponsor on GitHub</a>
                                 <a href="https://ko-fi.com/aaumgupta" target="_blank" rel="noopener noreferrer">Ko-fi</a>
@@ -556,21 +537,14 @@
                         <details class="install-details">
                             <summary>Browser blocked the download?</summary>
                             <div class="install-details-body">
-                                <p>Open the download menu, choose <strong>Keep</strong>, then <strong>Keep
-                                        anyway</strong>. New releases get this warning until they build a download
-                                    reputation. It does not mean the file is unsafe.</p>
-                                <p>The <code>.exe</code> is compiled from <a
+                                <p>Choose <strong>Keep</strong>, then <strong>Keep anyway</strong>. New releases get this
+                                    warning until they build a download history.</p>
+                                <p>The installers are built from <a
                                         href="https://github.com/AumGupta/abyss-jellyfin/blob/main/setup.ps1"
-                                        target="_blank" rel="noopener noreferrer"><code>setup.ps1</code></a> and the
-                                    <code>.sh</code> comes from <a
+                                        target="_blank" rel="noopener noreferrer"><code>setup.ps1</code></a> and <a
                                         href="https://github.com/AumGupta/abyss-jellyfin/blob/main/setup.sh"
-                                        target="_blank" rel="noopener noreferrer"><code>setup.sh</code></a>, both built
-                                    by <a href="https://github.com/AumGupta/abyss-jellyfin/actions" target="_blank"
-                                        rel="noopener noreferrer">GitHub Actions</a> on every release. You can read
-                                    every line first.</p>
-                                <p>Your server address, username and password go only to your own Jellyfin server,
-                                    through the same API your browser uses to log in. Nothing is sent anywhere else
-                                    and nothing is stored.</p>
+                                        target="_blank" rel="noopener noreferrer"><code>setup.sh</code></a> by GitHub
+                                    Actions. Your login only goes to your own server.</p>
                             </div>
                         </details>
 
@@ -598,9 +572,23 @@
     </div>
 
     <!-- Full demo video, with sound -->
-    <dialog class="video-dialog" id="video-dialog" aria-label="Abyss demo video">
+    <dialog class="video-dialog" id="video-dialog" aria-label="Abyss full preview">
+        <a class="text-btn video-youtube" id="video-youtube" href="https://www.youtube.com/watch?v=CAjI7qgvJzo" target="_blank" rel="noopener noreferrer">[ View on YouTube ]</a>
         <button class="text-btn video-close" type="button" id="video-close">[ Close ]</button>
-        <div class="video-dialog-frame" id="video-dialog-frame"></div>
+        <div class="video-stage">
+            <div class="video-dialog-frame" id="video-dialog-frame"></div>
+            <div class="player-bar" id="player-bar">
+                <button class="text-btn" type="button" id="player-play">[ Pause ]</button>
+                <span class="player-time" id="player-time">0:00</span>
+                <div class="player-track" id="player-track" role="slider" tabindex="0" aria-label="Seek"
+                    aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                    <span class="player-fill" id="player-fill"></span>
+                </div>
+                <span class="player-time" id="player-dur">0:00</span>
+                <button class="text-btn" type="button" id="player-mute">[ Mute ]</button>
+                <button class="text-btn" type="button" id="player-full">[ Full screen ]</button>
+            </div>
+        </div>
     </dialog>
 
     <script src="script.js"></script>
