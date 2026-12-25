@@ -124,7 +124,16 @@
     transition: font-size 0.25s ease;
 }
 @media only screen and (max-width: 767px) and (orientation: portrait) {
+    /* Sit a fixed distance above the slide counter at any screen height */
     #slides-container .genre {
-        top: calc(50% + 16.5vh) !important;
+        top: calc(50% + 18.5vh - 2.1rem) !important;
+        margin-top: 0;
+    }
+}
+
+/* Narrow phones wrap the rating chips onto two rows: lift them clear of the genres */
+@media only screen and (max-width: 400px) and (orientation: portrait) {
+    #slides-container .misc-info {
+        top: -2.2rem;
     }
 }
