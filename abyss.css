@@ -1997,7 +1997,7 @@ body:has(#videoOsdPage) .skinHeader .MuiTypography-root.MuiTypography-body1 {
 
 /* Custom subtitle styling (HTML element); top-positioned subtitles are left alone */
 body:has(#videoOsdPage:not(.hide) .videoOsdBottom:not(.hide):not(.videoOsdBottom-hidden)) .videoSubtitles[style*="bottom: 0"] {
-    bottom: 12rem !important;
+    bottom: 9rem !important;
 }
 
 body:has(#videoOsdPage:not(.hide) .videoOsdBottom:not(.hide):not(.videoOsdBottom-hidden)) .videoSubtitles[style*="bottom: 0"]>:last-child {
@@ -2006,12 +2006,14 @@ body:has(#videoOsdPage:not(.hide) .videoOsdBottom:not(.hide):not(.videoOsdBottom
 
 /* Native subtitle styling (Chromium/WebKit cues), tuned for the default vertical position */
 body:has(#videoOsdPage:not(.hide) .videoOsdBottom:not(.hide):not(.videoOsdBottom-hidden)) .htmlvideoplayer::-webkit-media-text-track-container {
-    transform: translateY(-6.5rem) !important;
+    transform: translateY(-3.5rem) !important;
 }
 
-/* ASS/SSA and PGS subtitles (canvas) */
-body:has(#videoOsdPage:not(.hide) .videoOsdBottom:not(.hide):not(.videoOsdBottom-hidden)) .videoPlayerContainer canvas {
-    transform: translateY(-10rem);
+/* ASS/SSA and PGS subtitles (canvas). In portrait the picture already ends above the panel. */
+@media (orientation: landscape) {
+    body:has(#videoOsdPage:not(.hide) .videoOsdBottom:not(.hide):not(.videoOsdBottom-hidden)) .videoPlayerContainer canvas {
+        transform: translateY(calc(5vh - 9.5rem));
+    }
 }
 
 .osdTimeText {
