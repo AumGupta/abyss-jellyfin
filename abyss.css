@@ -1992,6 +1992,30 @@ body:has(#videoOsdPage) .skinHeader .MuiTypography-root.MuiTypography-body1 {
     background: none !important;
 }
 
+/* Keep subtitles above the player controls while they are visible.
+   The selectors stay separate so an unsupported one cannot drop the others. */
+
+/* Custom subtitle styling (HTML element); top-positioned subtitles are left alone */
+body:has(#videoOsdPage:not(.hide) .videoOsdBottom:not(.hide):not(.videoOsdBottom-hidden)) .videoSubtitles[style*="bottom: 0"] {
+    bottom: 9rem !important;
+}
+
+body:has(#videoOsdPage:not(.hide) .videoOsdBottom:not(.hide):not(.videoOsdBottom-hidden)) .videoSubtitles[style*="bottom: 0"]>:last-child {
+    margin-bottom: 0 !important;
+}
+
+/* Native subtitle styling (Chromium/WebKit cues), tuned for the default vertical position */
+body:has(#videoOsdPage:not(.hide) .videoOsdBottom:not(.hide):not(.videoOsdBottom-hidden)) .htmlvideoplayer::-webkit-media-text-track-container {
+    transform: translateY(-3.5rem) !important;
+}
+
+/* ASS/SSA and PGS subtitles (canvas). In portrait the picture already ends above the panel. */
+@media (orientation: landscape) {
+    body:has(#videoOsdPage:not(.hide) .videoOsdBottom:not(.hide):not(.videoOsdBottom-hidden)) .videoPlayerContainer canvas {
+        transform: translateY(calc(5vh - 9.5rem));
+    }
+}
+
 .osdTimeText {
     margin-left: 0 !important;
     opacity: 0.5;
