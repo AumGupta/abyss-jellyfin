@@ -83,7 +83,7 @@ Use a branch name without `/`; jsDelivr treats the first slash after the branch 
 <details>
 <summary><h3>Method 1: Automated Init Script (recommended for <code>linuxserver/jellyfin</code>)</h3></summary>
 
-The `linuxserver/jellyfin` image supports custom initialization scripts. This method automatically downloads and re-applies the Abyss spotlight theme every time your container starts or updates, making it completely persistent. 
+The `linuxserver/jellyfin` image supports custom initialization scripts. This method keeps a script in your config directory that downloads and applies the Abyss spotlight theme when your container starts. After updating Jellyfin, you need to run it again manually (see step 4).
 
 **1. Download the Init Script**
 Download the [`abyss-spotlight.sh`](https://raw.githubusercontent.com/AumGupta/abyss-jellyfin/main/scripts/docker/abyss-spotlight.sh) script and place it in your Jellyfin config directory under a new folder named `custom-cont-init.d`. Make sure it is executable.
@@ -115,6 +115,15 @@ services:
 @import url('https://cdn.jsdelivr.net/gh/AumGupta/abyss-jellyfin@main/abyss.css');
 ```
   * Restart your container (`docker compose up -d`). You can check the container logs to verify the script ran successfully.
+
+**4. After Updating Jellyfin**
+
+After updating Jellyfin, you need to run the script **manually** inside the Docker container to restore Spotlight:
+
+```bash
+docker exec jellyfin bash -e /custom-cont-init.d/abyss-spotlight.sh
+```
+> Replace `jellyfin` with the name or id of your container if it is different. Then hard refresh your browser (**Ctrl + F5**).
 
 </details>
 
